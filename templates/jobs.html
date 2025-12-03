@@ -1,0 +1,2669 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommandations d'emploi - JobSmart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Urbanist', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-accent);
+            border-radius: 1px;
+        }
+
+        /* Hero Section */
+        .jobs-hero {
+            margin-top: 5rem;
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        /* Controls Section */
+        .jobs-controls {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .controls-left {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .controls-right {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            min-width: 200px;
+        }
+
+        .control-label {
+            font-weight: 600;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-select, .form-input {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-select:focus, .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-select option {
+            background: #1e293b;
+            color: white;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid var(--glass-border);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Results Section */
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .results-count {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .results-sort {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-select-sm {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+        }
+
+        /* Job Cards */
+        .job-cards-container {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .job-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .job-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-accent);
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .job-title {
+            font-size: 1.375rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-company {
+            font-size: 1rem;
+            color: #94a3b8;
+            margin-bottom: 0.25rem;
+        }
+
+        .job-location {
+            font-size: 0.875rem;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .job-match {
+            text-align: right;
+        }
+
+        .match-score {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .match-score.high {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .match-score.medium {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+
+        .match-score.low {
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+            color: white;
+        }
+
+        .match-label {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        .job-description {
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .job-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .job-tag {
+            padding: 0.25rem 0.75rem;
+            background: rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .job-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .job-date {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        .job-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: #cbd5e1;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* Pagination */
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            padding: 2rem 0;
+        }
+
+        .pagination-info {
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-group input[type="checkbox"] {
+            width: 1rem;
+            height: 1rem;
+            accent-color: var(--primary);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            padding: 2rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* Floating Action Button */
+        .fab-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+        }
+
+        .fab {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            border: none;
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .fab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+
+        .spinner {
+            width: 3rem;
+            height: 3rem;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .job-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .jobs-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .controls-left {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .control-group {
+                min-width: auto;
+            }
+            
+            .job-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .job-match {
+                text-align: left;
+            }
+            
+            .job-footer {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    JobSmart
+                </div>
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Accueil</a></li>
+                    <li><a href="/profile" class="nav-link">Profil</a></li>
+                    <li><a href="/jobs" class="nav-link active">Emplois</a></li>
+                    <li><a href="/formations" class="nav-link">Formations</a></li>
+                    <li><a href="/analytics" class="nav-link">Analytics</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="jobs-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <i class="fas fa-magic"></i>
+                    Découvrez vos opportunités
+                </h1>
+                <p class="hero-subtitle">
+                    Notre IA analyse votre profil pour vous proposer les emplois qui vous correspondent le mieux
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalJobs">247</span>
+                        <span class="stat-label">Emplois disponibles</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="matchingJobs">34</span>
+                        <span class="stat-label">Correspondances</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="jobs-section">
+        <div class="container">
+            <!-- Contrôles de filtrage -->
+            <div class="jobs-controls">
+                <div class="controls-left">
+                    <div class="control-group">
+                        <label for="jobFilter" class="control-label">
+                            <i class="fas fa-filter"></i>
+                            Filtrer par :
+                        </label>
+                        <select class="form-select" id="jobFilter">
+                            <option value="all">Tous les emplois</option>
+                            <option value="recommended">🎯 Recommandés pour vous</option>
+                            <option value="recent">🆕 Récents</option>
+                            <option value="high-match">⭐ Forte correspondance</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="jobSearch" class="control-label">
+                            <i class="fas fa-search"></i>
+                            Rechercher :
+                        </label>
+                        <input type="text" 
+                               class="form-input" 
+                               id="jobSearch" 
+                               placeholder="Titre, entreprise, compétences..."
+                               autocomplete="off">
+                    </div>
+                </div>
+                
+                <div class="controls-right">
+                    <button class="btn btn-secondary btn-sm" onclick="refreshJobs()" title="Actualiser les résultats">
+                        <i class="fas fa-sync-alt"></i>
+                        Actualiser
+                    </button>
+                    <button class="btn btn-primary btn-sm" onclick="showAdvancedFilters()" title="Filtres avancés">
+                        <i class="fas fa-sliders-h"></i>
+                        Filtres avancés
+                    </button>
+                </div>
+            </div>
+
+            <!-- Résultats -->
+            <div class="jobs-results">
+                <div class="results-header" id="resultsHeader">
+                    <div class="results-count">
+                        <span id="resultsCount">34</span> emploi(s) trouvé(s)
+                    </div>
+                    <div class="results-sort">
+                        <label for="sortBy">Trier par :</label>
+                        <select id="sortBy" class="form-select-sm">
+                            <option value="relevance">Pertinence</option>
+                            <option value="date">Date</option>
+                            <option value="company">Entreprise</option>
+                            <option value="location">Localisation</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Container principal des emplois -->
+                <div class="job-cards-container" id="jobsContainer">
+                    <!-- Exemple de cartes d'emploi -->
+                    <div class="job-card">
+                        <div class="job-header">
+                            <div class="job-info">
+                                <h3 class="job-title">Développeur Full Stack Python/React</h3>
+                                <div class="job-company">TechCorp Maroc</div>
+                                <div class="job-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Casablanca, Maroc
+                                </div>
+                            </div>
+                            <div class="job-match">
+                                <div class="match-score high">92%</div>
+                                <div class="match-label">Correspondance</div>
+                            </div>
+                        </div>
+                        
+                        <div class="job-description">
+                            Nous recherchons un développeur full stack expérimenté pour rejoindre notre équipe dynamique. Vous travaillerez sur des projets innovants utilisant Python (Django/Flask) et React.js...
+                        </div>
+                        
+                        <div class="job-tags">
+                            <span class="job-tag">Python</span>
+                            <span class="job-tag">React</span>
+                            <span class="job-tag">Django</span>
+                            <span class="job-tag">PostgreSQL</span>
+                            <span class="job-tag">Docker</span>
+                        </div>
+                        
+                        <div class="job-footer">
+                            <div class="job-date">Publié il y a 2 jours</div>
+                            <div class="job-actions">
+                                <button class="btn-outline">
+                                    <i class="fas fa-bookmark"></i>
+                                    Sauvegarder
+                                </button>
+                                <button class="btn btn-primary btn-sm">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Postuler
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="job-header">
+                            <div class="job-info">
+                                <h3 class="job-title">Data Scientist - Machine Learning</h3>
+                                <div class="job-company">AI Solutions</div>
+                                <div class="job-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Rabat, Maroc
+                                </div>
+                            </div>
+                            <div class="job-match">
+                                <div class="match-score high">87%</div>
+                                <div class="match-label">Correspondance</div>
+                            </div>
+                        </div>
+                        
+                        <div class="job-description">
+                            Rejoignez notre équipe de data science pour développer des modèles de machine learning innovants. Vous analyserez de grandes quantités de données et créerez des solutions prédictives...
+                        </div>
+                        
+                        <div class="job-tags">
+                            <span class="job-tag">Python</span>
+                            <span class="job-tag">Machine Learning</span>
+                            <span class="job-tag">TensorFlow</span>
+                            <span class="job-tag">Pandas</span>
+                            <span class="job-tag">SQL</span>
+                        </div>
+                        
+                        <div class="job-footer">
+                            <div class="job-date">Publié il y a 1 jour</div>
+                            <div class="job-actions">
+                                <button class="btn-outline">
+                                    <i class="fas fa-bookmark"></i>
+                                    Sauvegarder
+                                </button>
+                                <button class="btn btn-primary btn-sm">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Postuler
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="job-header">
+                            <div class="job-info">
+                                <h3 class="job-title">Chef de Projet Digital</h3>
+                                <div class="job-company">Digital Agency</div>
+                                <div class="job-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Casablanca, Maroc
+                                </div>
+                            </div>
+                            <div class="job-match">
+                                <div class="match-score medium">73%</div>
+                                <div class="match-label">Correspondance</div>
+                            </div>
+                        </div>
+                        
+                        <div class="job-description">
+                            Nous cherchons un chef de projet digital expérimenté pour piloter nos projets web et mobile. Vous coordonnerez les équipes techniques et créatives pour livrer des solutions digitales...
+                        </div>
+                        
+                        <div class="job-tags">
+                            <span class="job-tag">Gestion de projet</span>
+                            <span class="job-tag">Agile</span>
+                            <span class="job-tag">Digital</span>
+                            <span class="job-tag">Communication</span>
+                        </div>
+                        
+                        <div class="job-footer">
+                            <div class="job-date">Publié il y a 3 jours</div>
+                            <div class="job-actions">
+                                <button class="btn-outline">
+                                    <i class="fas fa-bookmark"></i>
+                                    Sauvegarder
+                                </button>
+                                <button class="btn btn-primary btn-sm">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Postuler
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-container" id="paginationContainer">
+                    <button class="btn btn-secondary" id="prevPage" onclick="previousPage()">
+                        <i class="fas fa-chevron-left"></i>
+                        Précédent
+                    </button>
+                    <span class="pagination-info" id="paginationInfo">
+                        Page 1 sur 4
+                    </span>
+                    <button class="btn btn-secondary" id="nextPage" onclick="nextPage()">
+                        Suivant
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filtres avancés (Modal) -->
+    <div class="modal-overlay" id="advancedFiltersModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Filtres avancés</h3>
+                <button class="modal-close" onclick="closeAdvancedFilters()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label>Domaine d'activité</label>
+                        <select id="domainFilter" class="form-select">
+                            <option value="">Tous les domaines</option>
+                            <option value="informatique">Informatique</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="finance">Finance</option>
+                            <option value="rh">Ressources Humaines</option>
+                            <option value="commercial">Commercial</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Type de contrat</label>
+                        <select id="contractFilter" class="form-select">
+                            <option value="">Tous les contrats</option>
+                            <option value="cdi">CDI</option>
+                            <option value="cdd">CDD</option>
+                            <option value="freelance">Freelance</option>
+                            <option value="stage">Stage</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Localisation</label>
+                        <input type="text" id="locationFilter" class="form-input" placeholder="Ville, région...">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Expérience requise</label>
+                        <select id="experienceFilter" class="form-select">
+                            <option value="">Tous niveaux</option>
+                            <option value="junior">Junior (0-2 ans)</option>
+                            <option value="intermediaire">Intermédiaire (2-5 ans)</option>
+                            <option value="senior">Senior (5+ ans)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>
+                            <input type="checkbox" id="remoteFilter">
+                            Télétravail possible
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="resetAdvancedFilters()">Réinitialiser</button>
+                <button class="btn btn-primary" onclick="applyAdvancedFilters()">Appliquer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <div class="fab-container">
+        <button class="fab" id="recommendationsFab" onclick="loadPersonalizedRecommendations()" title="Recommandations personnalisées">
+            <i class="fas fa-magic"></i>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+// Code JavaScript essentiel pour jobs.html - Adapté à votre structure de données
+
+// Configuration globale
+window.jobsConfig = {
+    currentPage: 1,
+    jobsPerPage: 10,
+    totalJobs: 0,
+    currentFilter: 'all',
+    currentSearch: '',
+    advancedFilters: {},
+    allJobs: [] // Stockage des emplois
+};
+
+// Fonction pour calculer le score de correspondance basé sur vos données
+function calculateMatchScore(job, userProfile = null) {
+    let score = 50; // Score de base
+    
+    // Bonus si l'expérience correspond (vous pourrez ajuster selon le profil utilisateur)
+    if (job.experience === 'Stage') score += 10;
+    else if (job.experience === 'Junior') score += 15;
+    else if (job.experience === 'Senior') score += 20;
+    
+    // Bonus pour certains domaines populaires
+    if (job.domaine === 'développement web') score += 15;
+    if (job.domaine === 'data science') score += 10;
+    
+    // Bonus pour télétravail
+    if (job.teletravail === 'Oui') score += 10;
+    
+    // Bonus pour certaines compétences recherchées
+    const demandedSkills = ['python', 'javascript', 'react', 'django', 'machine learning'];
+    const matchingSkills = job.competences.filter(skill => 
+        demandedSkills.some(demanded => skill.toLowerCase().includes(demanded.toLowerCase()))
+    );
+    score += matchingSkills.length * 5;
+    
+    // Bonus pour localisation (Casablanca étant un hub tech)
+    if (job.location.toLowerCase().includes('casablanca')) score += 8;
+    
+    return Math.min(100, Math.max(30, score)); // Score entre 30 et 100
+}
+
+// Initialisation
+document.addEventListener('DOMContentLoaded', function() {
+    initializeJobs();
+    setupEventListeners();
+});
+
+// Initialiser les emplois - Chargement depuis JSON
+function initializeJobs() {
+    loadJobsFromJSON();
+}
+
+// Charger les emplois depuis un fichier JSON
+async function loadJobsFromJSON() {
+    try {
+        showNotification('Chargement des emplois...', 'info');
+        
+        // Remplacez 'jobs.json' par le chemin vers votre fichier JSON
+        const response = await fetch('jobs.json');
+        
+        if (!response.ok) {
+            throw new Error(`Erreur HTTP: ${response.status}`);
+        }
+        
+        const jobsData = await response.json();
+        
+        // Calculer les scores de correspondance pour chaque emploi
+        jobsData.forEach(job => {
+            job.matchScore = calculateMatchScore(job);
+        });
+
+        window.jobsConfig.allJobs = [...jobsData];
+        window.jobsConfig.totalJobs = jobsData.length;
+        
+        updateStats();
+        displayJobs();
+        
+        showNotification(`${jobsData.length} emplois chargés avec succès !`, 'success');
+        
+    } catch (error) {
+        console.error('Erreur lors du chargement des emplois:', error);
+        showNotification('Erreur lors du chargement des emplois', 'error');
+        
+        // Fallback - utiliser des données d'exemple en cas d'erreur
+        loadFallbackData();
+    }
+}
+
+// Données de fallback en cas d'erreur de chargement
+function loadFallbackData() {
+    console.log('Utilisation des données de fallback');
+    
+    const fallbackJobs = [
+        {
+            "id": 0,
+            "title": "Développeur Python",
+            "company": "Werin Group",
+            "location": "Casablanca",
+            "description": "Missions - Développement 100% Python ; - Développement et adaptation des APIs qui seront utilisés pour le feeding et l'interfaçage entre providers (Bloomberg & Refinitiv) et applications internes...",
+            "texte": "développeur python mission développement python développement adaptation apis utilisés feeding linterfaçage entre provider bloomberg refinitiv application interne gestion problématiques frontend backend maitrise code python accompagnement métiers adaptation code correctifs fonctionnels correction anomaly formation initiale requise systèmes dinformation dev expérience professionnelle demandée expertise python an",
+            "domaine": "développement web",
+            "pays": "Maroc",
+            "experience": "Stage",
+            "competences": ["python"],
+            "type_contrat": "Non précisé",
+            "teletravail": "Non"
+        }
+    ];
+    
+    fallbackJobs.forEach(job => {
+        job.matchScore = calculateMatchScore(job);
+    });
+
+    window.jobsConfig.allJobs = [...fallbackJobs];
+    window.jobsConfig.totalJobs = fallbackJobs.length;
+    
+    updateStats();
+    displayJobs();
+}
+
+// Configuration des écouteurs d'événements
+function setupEventListeners() {
+    // Filtre principal
+    const jobFilter = document.getElementById('jobFilter');
+    if (jobFilter) {
+        jobFilter.addEventListener('change', function() {
+            window.jobsConfig.currentFilter = this.value;
+            window.jobsConfig.currentPage = 1;
+            displayJobs();
+        });
+    }
+
+    // Recherche
+    const jobSearch = document.getElementById('jobSearch');
+    if (jobSearch) {
+        jobSearch.addEventListener('input', function() {
+            window.jobsConfig.currentSearch = this.value;
+            window.jobsConfig.currentPage = 1;
+            displayJobs();
+        });
+    }
+
+    // Tri
+    const sortBy = document.getElementById('sortBy');
+    if (sortBy) {
+        sortBy.addEventListener('change', function() {
+            displayJobs();
+        });
+    }
+}
+
+// Afficher les emplois
+function displayJobs() {
+    const container = document.getElementById('jobsContainer');
+    if (!container) return;
+
+    // Filtrer les emplois
+    let filteredJobs = filterJobs();
+    
+    // Trier les emplois
+    filteredJobs = sortJobs(filteredJobs);
+    
+    // Mettre à jour le compteur
+    updateResultsCount(filteredJobs.length);
+    
+    // Afficher les emplois
+    if (filteredJobs.length === 0) {
+        container.innerHTML = `
+            <div class="no-jobs">
+                <i class="fas fa-search fa-3x" style="color: #cbd5e1; margin-bottom: 1rem;"></i>
+                <h3>Aucun emploi trouvé</h3>
+                <p>Essayez de modifier vos critères de recherche</p>
+            </div>
+        `;
+        return;
+    }
+
+    // Générer HTML des cartes d'emploi
+    const jobsHTML = filteredJobs.map(job => createJobCard(job)).join('');
+    container.innerHTML = jobsHTML;
+    
+    // Ajouter les écouteurs d'événements aux nouvelles cartes
+    setupJobCardListeners();
+}
+
+// Filtrer les emplois selon votre structure
+function filterJobs() {
+    let jobs = [...window.jobsConfig.allJobs];
+    
+    // Filtre par catégorie
+    if (window.jobsConfig.currentFilter !== 'all') {
+        switch (window.jobsConfig.currentFilter) {
+            case 'recommended':
+                jobs = jobs.filter(job => job.matchScore >= 80);
+                break;
+            case 'recent':
+                // Vous pourrez ajouter un champ date_publication à vos données
+                break;
+            case 'high-match':
+                jobs = jobs.filter(job => job.matchScore >= 85);
+                break;
+            case 'remote':
+                jobs = jobs.filter(job => job.teletravail === 'Oui');
+                break;
+            case 'cdi':
+                jobs = jobs.filter(job => job.type_contrat === 'CDI');
+                break;
+        }
+    }
+    
+    // Filtre par recherche
+    if (window.jobsConfig.currentSearch) {
+        const searchTerm = window.jobsConfig.currentSearch.toLowerCase();
+        jobs = jobs.filter(job => 
+            job.title.toLowerCase().includes(searchTerm) ||
+            job.company.toLowerCase().includes(searchTerm) ||
+            job.domaine.toLowerCase().includes(searchTerm) ||
+            job.location.toLowerCase().includes(searchTerm) ||
+            job.competences.some(comp => comp.toLowerCase().includes(searchTerm)) ||
+            job.texte.toLowerCase().includes(searchTerm)
+        );
+    }
+
+    // Appliquer les filtres avancés
+    if (Object.keys(window.jobsConfig.advancedFilters).length > 0) {
+        const filters = window.jobsConfig.advancedFilters;
+        
+        if (filters.domain && filters.domain !== '') {
+            jobs = jobs.filter(job => job.domaine.toLowerCase().includes(filters.domain.toLowerCase()));
+        }
+        
+        if (filters.contract && filters.contract !== '') {
+            jobs = jobs.filter(job => job.type_contrat === filters.contract);
+        }
+        
+        if (filters.location && filters.location !== '') {
+            jobs = jobs.filter(job => job.location.toLowerCase().includes(filters.location.toLowerCase()));
+        }
+        
+        if (filters.experience && filters.experience !== '') {
+            jobs = jobs.filter(job => job.experience === filters.experience);
+        }
+        
+        if (filters.remote) {
+            jobs = jobs.filter(job => job.teletravail === 'Oui');
+        }
+    }
+    
+    return jobs;
+}
+
+// Trier les emplois
+function sortJobs(jobs) {
+    const sortBy = document.getElementById('sortBy')?.value || 'relevance';
+    
+    switch (sortBy) {
+        case 'company':
+            return jobs.sort((a, b) => a.company.localeCompare(b.company));
+        case 'location':
+            return jobs.sort((a, b) => a.location.localeCompare(b.location));
+        case 'domain':
+            return jobs.sort((a, b) => a.domaine.localeCompare(b.domaine));
+        case 'experience':
+            const expOrder = { 'Stage': 1, 'Junior': 2, 'Senior': 3 };
+            return jobs.sort((a, b) => (expOrder[a.experience] || 0) - (expOrder[b.experience] || 0));
+        case 'relevance':
+        default:
+            return jobs.sort((a, b) => b.matchScore - a.matchScore);
+    }
+}
+
+// Créer une carte d'emploi selon votre structure
+function createJobCard(job) {
+    const matchClass = job.matchScore >= 85 ? 'high' : job.matchScore >= 70 ? 'medium' : 'low';
+    
+    // Tronquer la description si elle est trop longue
+    const shortDescription = job.description.length > 200 
+        ? job.description.substring(0, 200) + '...' 
+        : job.description;
+    
+    // Afficher les compétences sous forme de tags
+    const competencesTags = job.competences.map(comp => 
+        `<span class="job-tag">${comp}</span>`
+    ).join('');
+    
+    return `
+        <div class="job-card" data-job-id="${job.id}">
+            <div class="job-header">
+                <div class="job-info">
+                    <h3 class="job-title">${job.title}</h3>
+                    <div class="job-company">${job.company}</div>
+                    <div class="job-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        ${job.location}, ${job.pays}
+                    </div>
+                </div>
+                <div class="job-match">
+                    <div class="match-score ${matchClass}">${job.matchScore}%</div>
+                    <div class="match-label">Correspondance</div>
+                </div>
+            </div>
+            
+            <div class="job-meta">
+                <span class="job-domain"><i class="fas fa-tag"></i> ${job.domaine}</span>
+                <span class="job-experience"><i class="fas fa-user-tie"></i> ${job.experience}</span>
+                <span class="job-contract"><i class="fas fa-briefcase"></i> ${job.type_contrat}</span>
+                ${job.teletravail === 'Oui' ? '<span class="job-remote"><i class="fas fa-home"></i> Télétravail</span>' : ''}
+            </div>
+            
+            <div class="job-description">
+                ${shortDescription}
+            </div>
+            
+            <div class="job-tags">
+                ${competencesTags}
+            </div>
+            
+            <div class="job-footer">
+                <div class="job-actions">
+                    <button class="btn-outline" onclick="saveJob(${job.id})">
+                        <i class="fas fa-bookmark"></i>
+                        Sauvegarder
+                    </button>
+                    <button class="btn btn-primary btn-sm" onclick="applyToJob(${job.id})">
+                        <i class="fas fa-paper-plane"></i>
+                        Postuler
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// Mettre à jour les statistiques
+function updateStats() {
+    const totalJobsElement = document.getElementById('totalJobs');
+    const matchingJobsElement = document.getElementById('matchingJobs');
+    
+    if (totalJobsElement) {
+        totalJobsElement.textContent = window.jobsConfig.allJobs.length;
+    }
+    
+    if (matchingJobsElement) {
+        const highMatchJobs = window.jobsConfig.allJobs.filter(job => job.matchScore >= 80);
+        matchingJobsElement.textContent = highMatchJobs.length;
+    }
+}
+
+// Mettre à jour le compteur de résultats
+function updateResultsCount(count) {
+    const resultsCount = document.getElementById('resultsCount');
+    if (resultsCount) {
+        resultsCount.textContent = count;
+    }
+}
+
+// Fonctions pour les actions des boutons
+function refreshJobs() {
+    showNotification('Actualisation des emplois...', 'info');
+    // Recharger les données depuis le JSON
+    loadJobsFromJSON();
+}
+
+function showAdvancedFilters() {
+    const modal = document.getElementById('advancedFiltersModal');
+    if (modal) {
+        modal.style.display = 'flex';
+    }
+}
+
+function closeAdvancedFilters() {
+    const modal = document.getElementById('advancedFiltersModal');
+    if (modal) {
+        modal.style.display = 'none';
+    }
+}
+
+function resetAdvancedFilters() {
+    window.jobsConfig.advancedFilters = {};
+    // Réinitialiser les champs du formulaire
+    const domainFilter = document.getElementById('domainFilter');
+    const contractFilter = document.getElementById('contractFilter');
+    const locationFilter = document.getElementById('locationFilter');
+    const experienceFilter = document.getElementById('experienceFilter');
+    const remoteFilter = document.getElementById('remoteFilter');
+    
+    if (domainFilter) domainFilter.value = '';
+    if (contractFilter) contractFilter.value = '';
+    if (locationFilter) locationFilter.value = '';
+    if (experienceFilter) experienceFilter.value = '';
+    if (remoteFilter) remoteFilter.checked = false;
+    
+    displayJobs();
+}
+
+function applyAdvancedFilters() {
+    // Appliquer les filtres avancés selon votre structure
+    const domainFilter = document.getElementById('domainFilter');
+    const contractFilter = document.getElementById('contractFilter');
+    const locationFilter = document.getElementById('locationFilter');
+    const experienceFilter = document.getElementById('experienceFilter');
+    const remoteFilter = document.getElementById('remoteFilter');
+    
+    window.jobsConfig.advancedFilters = {
+        domain: domainFilter?.value || '',
+        contract: contractFilter?.value || '',
+        location: locationFilter?.value || '',
+        experience: experienceFilter?.value || '',
+        remote: remoteFilter?.checked || false
+    };
+    
+    displayJobs();
+    closeAdvancedFilters();
+    showNotification('Filtres appliqués avec succès !', 'success');
+}
+
+function saveJob(jobId) {
+    // Ici vous pourrez sauvegarder l'emploi dans votre base de données
+    const job = window.jobsConfig.allJobs.find(j => j.id === jobId);
+    if (job) {
+        showNotification(`Emploi "${job.title}" sauvegardé !`, 'success');
+        // Logique de sauvegarde à implémenter
+    }
+}
+
+function applyToJob(jobId) {
+    // Ici vous pourrez rediriger vers le formulaire de candidature
+    const job = window.jobsConfig.allJobs.find(j => j.id === jobId);
+    if (job) {
+        showNotification(`Candidature pour "${job.title}" initiée !`, 'success');
+        // Logique de candidature à implémenter
+    }
+}
+
+function loadPersonalizedRecommendations() {
+    showNotification('Chargement des recommandations...', 'info');
+    // Simuler le chargement de recommandations personnalisées
+    setTimeout(() => {
+        window.jobsConfig.currentFilter = 'recommended';
+        const jobFilter = document.getElementById('jobFilter');
+        if (jobFilter) jobFilter.value = 'recommended';
+        displayJobs();
+        showNotification('Recommandations personnalisées chargées !', 'success');
+    }, 1500);
+}
+
+// Pagination
+function previousPage() {
+    if (window.jobsConfig.currentPage > 1) {
+        window.jobsConfig.currentPage--;
+        displayJobs();
+    }
+}
+
+function nextPage() {
+    window.jobsConfig.currentPage++;
+    displayJobs();
+}
+
+// Système de notifications
+function showNotification(message, type = 'info') {
+    // Supprimer les notifications existantes
+    const existingNotifications = document.querySelectorAll('.notification');
+    existingNotifications.forEach(notification => notification.remove());
+    
+    // Créer la nouvelle notification
+    const notification = document.createElement('div');
+    notification.className = `notification notification-${type}`;
+    
+    const icon = type === 'success' ? 'fas fa-check-circle' : 
+                 type === 'error' ? 'fas fa-exclamation-circle' : 
+                 'fas fa-info-circle';
+    
+    notification.innerHTML = `
+        <i class="${icon}"></i>
+        <span>${message}</span>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Afficher la notification
+    setTimeout(() => notification.classList.add('show'), 100);
+    
+    // Masquer la notification après 3 secondes
+    setTimeout(() => {
+        notification.classList.remove('show');
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+// Écouteurs d'événements pour les cartes d'emploi
+function setupJobCardListeners() {
+    const jobCards = document.querySelectorAll('.job-card');
+    jobCards.forEach(card => {
+        card.addEventListener('click', function(e) {
+            // Éviter le clic si on clique sur un bouton
+            if (e.target.closest('button')) return;
+            
+            const jobId = parseInt(this.dataset.jobId);
+            showJobDetails(jobId);
+        });
+    });
+}
+
+function showJobDetails(jobId) {
+    const job = window.jobsConfig.allJobs.find(j => j.id === jobId);
+    if (job) {
+        showNotification(`Ouverture des détails: ${job.title}`, 'info');
+        // Ici vous pourrez ouvrir une modal avec les détails complets
+        // ou rediriger vers une page de détail
+    }
+}
+
+// Fonction pour charger les emplois depuis votre fichier JSON
+async function loadJobsFromAPI() {
+    // Alternative si vous avez une API REST au lieu d'un fichier JSON statique
+    try {
+        const response = await fetch('/api/jobs'); // Remplacez par votre endpoint
+        
+        if (!response.ok) {
+            throw new Error(`Erreur API: ${response.status}`);
+        }
+        
+        const jobsData = await response.json();
+        
+        // Calculer les scores de correspondance
+        jobsData.forEach(job => {
+            job.matchScore = calculateMatchScore(job);
+        });
+        
+        window.jobsConfig.allJobs = jobsData;
+        window.jobsConfig.totalJobs = jobsData.length;
+        updateStats();
+        displayJobs();
+        
+        showNotification('Emplois chargés depuis l\'API !', 'success');
+        
+    } catch (error) {
+        console.error('Erreur lors du chargement depuis l\'API:', error);
+        showNotification('Erreur lors du chargement des emplois', 'error');
+    }
+}
+    </script>
+    
+    <style>
+                :root {
+            --primary: #6366f1;
+            --secondary: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Urbanist', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-accent);
+            border-radius: 1px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 5rem;
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Filters */
+        .filters-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .filters-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: #e2e8f0;
+            font-size: 0.875rem;
+        }
+
+        .filter-select, .filter-input {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .filter-select:focus, .filter-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .filter-select option {
+            background: #1e293b;
+            color: white;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+        /* Styles supplémentaires spécifiques à cette page */
+        .jobs-hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 80px;
+        }
+        
+        .hero-content {
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            display: block;
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        /* Ajoutez ce CSS à la fin de votre section <style> dans jobs.html */
+
+/* Notifications */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 500;
+    z-index: 1000;
+    transform: translateX(100%);
+    opacity: 0;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.notification.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.notification-success {
+    background: linear-gradient(135deg, #28a745, #20c997);
+}
+
+.notification-info {
+    background: linear-gradient(135deg, #17a2b8, #007bff);
+}
+
+.notification-error {
+    background: linear-gradient(135deg, #dc3545, #e74c3c);
+}
+
+/* Améliorations des cartes d'emploi */
+.job-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.job-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.job-card.high-match {
+    border-left-color: #28a745;
+    background: linear-gradient(135deg, #f8fff9 0%, #ffffff 100%);
+}
+
+.job-card.medium-match {
+    border-left-color: #ffc107;
+    background: linear-gradient(135deg, #fffef8 0%, #ffffff 100%);
+}
+
+.match-badge {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+}
+
+.job-actions-footer .btn {
+    min-width: 100px;
+}
+
+        .jobs-section {
+            padding: 3rem 0;
+        }
+        
+        .jobs-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 2rem;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .controls-left {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+        
+        .controls-right {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .control-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--hover-bg);
+            border-radius: 8px;
+        }
+        
+        .results-count {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .results-sort {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-select-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+        /* Styles pour les cartes d'emploi */
+.job-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-left: 4px solid #e0e0e0;
+    transition: all 0.3s ease;
+}
+
+.job-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+.job-card.high-match {
+    border-left-color: #28a745;
+    background: linear-gradient(to right, #f8fff9, white);
+}
+
+.job-card.medium-match {
+    border-left-color: #ffc107;
+    background: linear-gradient(to right, #fffef8, white);
+}
+
+.job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.job-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+.job-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.match-badge {
+    background: #28a745;
+    color: white;
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.job-company, .job-location {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    color: #666;
+}
+
+.job-meta {
+    display: flex;
+    gap: 1rem;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+}
+
+.job-meta span {
+    background: #f0f0f0;
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    color: #555;
+}
+
+.job-remote {
+    background: #e3f2fd !important;
+    color: #1976d2 !important;
+}
+
+.job-description {
+    color: #555;
+    line-height: 1.6;
+    margin: 1rem 0;
+}
+
+.job-skills {
+    margin: 1rem 0;
+    padding: 0.8rem;
+    background: #f8f9fa;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.job-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+.loading-spinner, .error-message, .no-jobs {
+    text-align: center;
+    padding: 3rem;
+    color: #666;
+}
+
+.loading-spinner i {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding: 1rem;
+        }
+        
+        .pagination-info {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .filter-group label {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .fab-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 100;
+        }
+        
+        .fab {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .jobs-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .controls-left {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .fab-container {
+                bottom: 1rem;
+                right: 1rem;
+            }
+            
+            .fab {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+    <script>
+
+// Configuration globale
+window.jobsConfig = {
+    currentPage: 1,
+    jobsPerPage: 10,
+    totalJobs: 0,
+    currentFilter: 'all',
+    currentSearch: '',
+    advancedFilters: {},
+    allJobs: [] // Stockage des emplois
+};
+
+// Fonction pour calculer le score de correspondance basé sur vos données
+function calculateMatchScore(job, userProfile = null) {
+    let score = 50; // Score de base
+    
+    // Bonus si l'expérience correspond (vous pourrez ajuster selon le profil utilisateur)
+    if (job.experience === 'Stage') score += 10;
+    else if (job.experience === 'Junior') score += 15;
+    else if (job.experience === 'Senior') score += 20;
+    
+    // Bonus pour certains domaines populaires
+    if (job.domaine === 'développement web') score += 15;
+    if (job.domaine === 'data science') score += 10;
+    
+    // Bonus pour télétravail
+    if (job.teletravail === 'Oui') score += 10;
+    
+    // Bonus pour certaines compétences recherchées
+    const demandedSkills = ['python', 'javascript', 'react', 'django', 'machine learning'];
+    const matchingSkills = job.competences.filter(skill => 
+        demandedSkills.some(demanded => skill.toLowerCase().includes(demanded.toLowerCase()))
+    );
+    score += matchingSkills.length * 5;
+    
+    // Bonus pour localisation (Casablanca étant un hub tech)
+    if (job.location.toLowerCase().includes('casablanca')) score += 8;
+    
+    return Math.min(100, Math.max(30, score)); // Score entre 30 et 100
+}
+
+// Initialisation
+document.addEventListener('DOMContentLoaded', function() {
+    loadJobsFromJSON();
+    setupEventListeners();
+});
+
+// Charger les emplois depuis le fichier JSON
+async function loadJobsFromJSON() {
+    try {
+        showNotification('Chargement des offres d\'emploi...', 'info');
+        
+        const response = await fetch('static/offres_emploi.json');
+        
+        if (!response.ok) {
+            throw new Error(`Erreur HTTP: ${response.status}`);
+        }
+        
+        const jobsData = await response.json();
+        
+        // Calculer les scores de correspondance pour chaque emploi
+        jobsData.forEach(job => {
+            job.matchScore = calculateMatchScore(job);
+        });
+
+        window.jobsConfig.allJobs = [...jobsData];
+        window.jobsConfig.totalJobs = jobsData.length;
+        
+        updateStats();
+        displayJobs();
+        
+        showNotification(`${jobsData.length} offres d'emploi chargées avec succès !`, 'success');
+        
+    } catch (error) {
+        console.error('Erreur lors du chargement des emplois:', error);
+        
+        // Afficher un message d'erreur à l'utilisateur
+        showNotification('Erreur lors du chargement des offres d\'emploi', 'error');
+        
+        // Optionnel: charger des données de secours ou afficher un message
+        displayErrorState();
+    }
+}
+
+// Fonction pour afficher un état d'erreur
+function displayErrorState() {
+    const container = document.getElementById('jobsContainer');
+    if (container) {
+        container.innerHTML = `
+            <div class="error-state">
+                <i class="fas fa-exclamation-triangle fa-3x" style="color: #ef4444; margin-bottom: 1rem;"></i>
+                <h3>Erreur de chargement</h3>
+                <p>Impossible de charger les offres d'emploi.</p>
+                <p>Vérifiez que le fichier <code>offres_emploi.json</code> est présent et accessible.</p>
+                <button class="btn btn-primary" onclick="loadJobsFromJSON()">
+                    <i class="fas fa-sync-alt"></i>
+                    Réessayer
+                </button>
+            </div>
+        `;
+    }
+}
+
+// Fonction alternative pour initialiser avec des données d'exemple (ancienne fonction)
+function initializeJobsWithSampleData() {
+    // Exemple avec votre structure de données (données de secours)
+    const sampleJobsWithYourStructure = [
+        {
+            "id": 0,
+            "title": "Développeur Python",
+            "company": "Werin Group",
+            "location": "Casablanca",
+            "description": "Missions  - Développement 100% Python ; - Développement et adaptation des APIs qui seront utilisés pour le feeding et l'interfaçage entre providers (Bloomberg & Refinitiv) et applications internes ; - Gestion des Problématiques Front-end et Back-end ; - Maitrise du code Python ; - Accompagnement des métiers et adaptation du code pour les correctifs fonctionnels ; - Correction des anomalies. Formation initiale requise  Systèmes d'information / Dev. Expérience professionnelle demandée  Expertise Python (3 ans).",
+            "texte": "développeur python mission développement python développement adaptation apis utilisés feeding linterfaçage entre provider bloomberg refinitiv application interne gestion problématiques frontend backend maitrise code python accompagnement métiers adaptation code correctifs fonctionnels correction anomaly formation initiale requise systèmes dinformation dev expérience professionnelle demandée expertise python an",
+            "domaine": "développement web",
+            "pays": "Maroc",
+            "experience": "Stage",
+            "competences": ["python"],
+            "type_contrat": "Non précisé",
+            "teletravail": "Non"
+        },
+        {
+            "id": 1,
+            "title": "Python Developper",
+            "company": "STREAM LEAN INDUSTRY 4.0",
+            "location": "Casablanca",
+            "description": "Stream lean Industry 4.0, partenaire officiel d'Odoo au Maroc dédié à la transformation numérique et à l'optimisation des processus industriels est à la recherche d'un développeur Python. En tant que développeur Python, vous serez chargé de régler correctement les paramètres du système ERP open source Odoo de notre entreprise et de nos clients.",
+            "texte": "python developper intitulé poste développeur python domaine informatique ville casablanca type contrat cdi",
+            "domaine": "développement web",
+            "pays": "Maroc",
+            "experience": "Non précisé",
+            "competences": ["django", "flask", "nosql", "python", "sql"],
+            "type_contrat": "CDI",
+            "teletravail": "Non"
+        }
+    ];
+
+    // Calculer les scores de correspondance pour chaque emploi
+    sampleJobsWithYourStructure.forEach(job => {
+        job.matchScore = calculateMatchScore(job);
+    });
+
+    window.jobsConfig.allJobs = [...sampleJobsWithYourStructure];
+    window.jobsConfig.totalJobs = sampleJobsWithYourStructure.length;
+    updateStats();
+    displayJobs();
+}
+
+// Configuration des écouteurs d'événements
+function setupEventListeners() {
+    // Filtre principal
+    const jobFilter = document.getElementById('jobFilter');
+    if (jobFilter) {
+        jobFilter.addEventListener('change', function() {
+            window.jobsConfig.currentFilter = this.value;
+            window.jobsConfig.currentPage = 1;
+            displayJobs();
+        });
+    }
+
+    // Recherche
+    const jobSearch = document.getElementById('jobSearch');
+    if (jobSearch) {
+        jobSearch.addEventListener('input', function() {
+            window.jobsConfig.currentSearch = this.value;
+            window.jobsConfig.currentPage = 1;
+            displayJobs();
+        });
+    }
+
+    // Tri
+    const sortBy = document.getElementById('sortBy');
+    if (sortBy) {
+        sortBy.addEventListener('change', function() {
+            displayJobs();
+        });
+    }
+}
+
+// Afficher les emplois
+function displayJobs() {
+    const container = document.getElementById('jobsContainer');
+    if (!container) return;
+
+    // Filtrer les emplois
+    let filteredJobs = filterJobs();
+    
+    // Trier les emplois
+    filteredJobs = sortJobs(filteredJobs);
+    
+    // Mettre à jour le compteur
+    updateResultsCount(filteredJobs.length);
+    
+    // Afficher les emplois
+    if (filteredJobs.length === 0) {
+        container.innerHTML = `
+            <div class="no-jobs">
+                <i class="fas fa-search fa-3x" style="color: #cbd5e1; margin-bottom: 1rem;"></i>
+                <h3>Aucun emploi trouvé</h3>
+                <p>Essayez de modifier vos critères de recherche</p>
+            </div>
+        `;
+        return;
+    }
+
+    // Générer HTML des cartes d'emploi
+    const jobsHTML = filteredJobs.map(job => createJobCard(job)).join('');
+    container.innerHTML = jobsHTML;
+    
+    // Ajouter les écouteurs d'événements aux nouvelles cartes
+    setupJobCardListeners();
+}
+
+// Filtrer les emplois selon votre structure
+function filterJobs() {
+    let jobs = [...window.jobsConfig.allJobs];
+    
+    // Filtre par catégorie
+    if (window.jobsConfig.currentFilter !== 'all') {
+        switch (window.jobsConfig.currentFilter) {
+            case 'recommended':
+                jobs = jobs.filter(job => job.matchScore >= 80);
+                break;
+            case 'recent':
+                // Vous pourrez ajouter un champ date_publication à vos données
+                break;
+            case 'high-match':
+                jobs = jobs.filter(job => job.matchScore >= 85);
+                break;
+            case 'remote':
+                jobs = jobs.filter(job => job.teletravail === 'Oui');
+                break;
+            case 'cdi':
+                jobs = jobs.filter(job => job.type_contrat === 'CDI');
+                break;
+        }
+    }
+    
+    // Filtre par recherche
+    if (window.jobsConfig.currentSearch) {
+        const searchTerm = window.jobsConfig.currentSearch.toLowerCase();
+        jobs = jobs.filter(job => 
+            job.title.toLowerCase().includes(searchTerm) ||
+            job.company.toLowerCase().includes(searchTerm) ||
+            job.domaine.toLowerCase().includes(searchTerm) ||
+            job.location.toLowerCase().includes(searchTerm) ||
+            job.competences.some(comp => comp.toLowerCase().includes(searchTerm)) ||
+            job.texte.toLowerCase().includes(searchTerm)
+        );
+    }
+
+    // Appliquer les filtres avancés
+    if (Object.keys(window.jobsConfig.advancedFilters).length > 0) {
+        const filters = window.jobsConfig.advancedFilters;
+        
+        if (filters.domain && filters.domain !== '') {
+            jobs = jobs.filter(job => job.domaine.toLowerCase().includes(filters.domain.toLowerCase()));
+        }
+        
+        if (filters.contract && filters.contract !== '') {
+            jobs = jobs.filter(job => job.type_contrat === filters.contract);
+        }
+        
+        if (filters.location && filters.location !== '') {
+            jobs = jobs.filter(job => job.location.toLowerCase().includes(filters.location.toLowerCase()));
+        }
+        
+        if (filters.experience && filters.experience !== '') {
+            jobs = jobs.filter(job => job.experience === filters.experience);
+        }
+        
+        if (filters.remote) {
+            jobs = jobs.filter(job => job.teletravail === 'Oui');
+        }
+    }
+    
+    return jobs;
+}
+
+// Trier les emplois
+function sortJobs(jobs) {
+    const sortBy = document.getElementById('sortBy')?.value || 'relevance';
+    
+    switch (sortBy) {
+        case 'company':
+            return jobs.sort((a, b) => a.company.localeCompare(b.company));
+        case 'location':
+            return jobs.sort((a, b) => a.location.localeCompare(b.location));
+        case 'domain':
+            return jobs.sort((a, b) => a.domaine.localeCompare(b.domaine));
+        case 'experience':
+            const expOrder = { 'Stage': 1, 'Junior': 2, 'Senior': 3 };
+            return jobs.sort((a, b) => (expOrder[a.experience] || 0) - (expOrder[b.experience] || 0));
+        case 'relevance':
+        default:
+            return jobs.sort((a, b) => b.matchScore - a.matchScore);
+    }
+}
+
+// Créer une carte d'emploi selon votre structure
+function createJobCard(job) {
+    const matchClass = job.matchScore >= 85 ? 'high' : job.matchScore >= 70 ? 'medium' : 'low';
+    
+    // Tronquer la description si elle est trop longue
+    const shortDescription = job.description.length > 200 
+        ? job.description.substring(0, 200) + '...' 
+        : job.description;
+    
+    // Afficher les compétences sous forme de tags
+    const competencesTags = job.competences.map(comp => 
+        `<span class="job-tag">${comp}</span>`
+    ).join('');
+    
+    return `
+        <div class="job-card" data-job-id="${job.id}">
+            <div class="job-header">
+                <div class="job-info">
+                    <h3 class="job-title">${job.title}</h3>
+                    <div class="job-company">${job.company}</div>
+                    <div class="job-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        ${job.location}, ${job.pays}
+                    </div>
+                </div>
+                <div class="job-match">
+                    <div class="match-score ${matchClass}">${job.matchScore}%</div>
+                    <div class="match-label">Correspondance</div>
+                </div>
+            </div>
+            
+            <div class="job-meta">
+                <span class="job-domain"><i class="fas fa-tag"></i> ${job.domaine}</span>
+                <span class="job-experience"><i class="fas fa-user-tie"></i> ${job.experience}</span>
+                <span class="job-contract"><i class="fas fa-briefcase"></i> ${job.type_contrat}</span>
+                ${job.teletravail === 'Oui' ? '<span class="job-remote"><i class="fas fa-home"></i> Télétravail</span>' : ''}
+            </div>
+            
+            <div class="job-description">
+                ${shortDescription}
+            </div>
+            
+            <div class="job-tags">
+                ${competencesTags}
+            </div>
+            
+            <div class="job-footer">
+                <div class="job-actions">
+                    <button class="btn-outline" onclick="saveJob(${job.id})">
+                        <i class="fas fa-bookmark"></i>
+                        Sauvegarder
+                    </button>
+                    <button class="btn btn-primary btn-sm" onclick="applyToJob(${job.id})">
+                        <i class="fas fa-paper-plane"></i>
+                        Postuler
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// Mettre à jour les statistiques
+function updateStats() {
+    const totalJobsElement = document.getElementById('totalJobs');
+    const matchingJobsElement = document.getElementById('matchingJobs');
+    
+    if (totalJobsElement) {
+        totalJobsElement.textContent = window.jobsConfig.allJobs.length;
+    }
+    
+    if (matchingJobsElement) {
+        const highMatchJobs = window.jobsConfig.allJobs.filter(job => job.matchScore >= 80);
+        matchingJobsElement.textContent = highMatchJobs.length;
+    }
+}
+
+// Mettre à jour le compteur de résultats
+function updateResultsCount(count) {
+    const resultsCount = document.getElementById('resultsCount');
+    if (resultsCount) {
+        resultsCount.textContent = count;
+    }
+}
+
+// Fonctions pour les actions des boutons
+function refreshJobs() {
+    showNotification('Actualisation des emplois...', 'info');
+    // Recharger depuis le fichier JSON
+    loadJobsFromJSON();
+}
+
+function showAdvancedFilters() {
+    const modal = document.getElementById('advancedFiltersModal');
+    if (modal) {
+        modal.style.display = 'flex';
+    }
+}
+
+function closeAdvancedFilters() {
+    const modal = document.getElementById('advancedFiltersModal');
+    if (modal) {
+        modal.style.display = 'none';
+    }
+}
+
+function resetAdvancedFilters() {
+    window.jobsConfig.advancedFilters = {};
+    // Réinitialiser les champs du formulaire
+    const domainFilter = document.getElementById('domainFilter');
+    const contractFilter = document.getElementById('contractFilter');
+    const locationFilter = document.getElementById('locationFilter');
+    const experienceFilter = document.getElementById('experienceFilter');
+    const remoteFilter = document.getElementById('remoteFilter');
+    
+    if (domainFilter) domainFilter.value = '';
+    if (contractFilter) contractFilter.value = '';
+    if (locationFilter) locationFilter.value = '';
+    if (experienceFilter) experienceFilter.value = '';
+    if (remoteFilter) remoteFilter.checked = false;
+    
+    displayJobs();
+}
+
+function applyAdvancedFilters() {
+    // Appliquer les filtres avancés selon votre structure
+    const domainFilter = document.getElementById('domainFilter');
+    const contractFilter = document.getElementById('contractFilter');
+    const locationFilter = document.getElementById('locationFilter');
+    const experienceFilter = document.getElementById('experienceFilter');
+    const remoteFilter = document.getElementById('remoteFilter');
+    
+    window.jobsConfig.advancedFilters = {
+        domain: domainFilter?.value || '',
+        contract: contractFilter?.value || '',
+        location: locationFilter?.value || '',
+        experience: experienceFilter?.value || '',
+        remote: remoteFilter?.checked || false
+    };
+    
+    displayJobs();
+    closeAdvancedFilters();
+    showNotification('Filtres appliqués avec succès !', 'success');
+}
+
+function saveJob(jobId) {
+    // Ici vous pourrez sauvegarder l'emploi dans votre base de données
+    const job = window.jobsConfig.allJobs.find(j => j.id === jobId);
+    if (job) {
+        showNotification(`Emploi "${job.title}" sauvegardé !`, 'success');
+        // Logique de sauvegarde à implémenter
+    }
+}
+
+function applyToJob(jobId) {
+    // Ici vous pourrez rediriger vers le formulaire de candidature
+    const job = window.jobsConfig.allJobs.find(j => j.id === jobId);
+    if (job) {
+        showNotification(`Candidature pour "${job.title}" initiée !`, 'success');
+        // Logique de candidature à implémenter
+    }
+}
+
+function loadPersonalizedRecommendations() {
+    showNotification('Chargement des recommandations...', 'info');
+    // Simuler le chargement de recommandations personnalisées
+    setTimeout(() => {
+        window.jobsConfig.currentFilter = 'recommended';
+        const jobFilter = document.getElementById('jobFilter');
+        if (jobFilter) jobFilter.value = 'recommended';
+        displayJobs();
+        showNotification('Recommandations personnalisées chargées !', 'success');
+    }, 1500);
+}
+
+// Pagination  
+function previousPage() {
+    if (window.jobsConfig.currentPage > 1) {
+        window.jobsConfig.currentPage--;
+        displayJobs();
+    }
+}
+
+function nextPage() {
+    window.jobsConfig.currentPage++;
+    displayJobs();
+}
+
+// Système de notifications
+function showNotification(message, type = 'info') {
+    // Supprimer les notifications existantes
+    const existingNotifications = document.querySelectorAll('.notification');
+    existingNotifications.forEach(notification => notification.remove());
+    
+    // Créer la nouvelle notification
+    const notification = document.createElement('div');
+    notification.className = `notification notification-${type}`;
+    
+    const icon = type === 'success' ? 'fas fa-check-circle' : 
+                 type === 'error' ? 'fas fa-exclamation-circle' : 
+                 'fas fa-info-circle';
+    
+    notification.innerHTML = `
+        <i class="${icon}"></i>
+        <span>${message}</span>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Afficher la notification
+    setTimeout(() => notification.classList.add('show'), 100);
+    
+    // Masquer la notification après 3 secondes
+    setTimeout(() => {
+        notification.classList.remove('show');
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+// Écouteurs d'événements pour les cartes d'emploi
+function setupJobCardListeners() {
+    const jobCards = document.querySelectorAll('.job-card');
+    jobCards.forEach(card => {
+        card.addEventListener('click', function(e) {
+            // Éviter le clic si on clique sur un bouton
+            if (e.target.closest('button')) return;
+            
+            const jobId = parseInt(this.dataset.jobId);
+            showJobDetails(jobId);
+        });
+    });
+}
+
+function showJobDetails(jobId) {
+    const job = window.jobsConfig.allJobs.find(j => j.id === jobId);
+    if (job) {
+        showNotification(`Ouverture des détails: ${job.title}`, 'info');
+        // Ici vous pourrez ouvrir une modal avec les détails complets
+        // ou rediriger vers une page de détail
+    }
+}
+    </script>
+</body>
+</html>

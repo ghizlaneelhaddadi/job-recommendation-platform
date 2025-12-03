@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - JobSmart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Urbanist', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-accent);
+            border-radius: 1px;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .dashboard-section {
+            margin-top: 5rem;
+            padding: 2rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            padding: 2rem;
+            height: fit-content;
+            position: sticky;
+            top: 7rem;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 0.75rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .sidebar-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .sidebar-link.active {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 10px 20px rgba(102, 102, 241, 0.3);
+        }
+
+        .sidebar-link i {
+            width: 1.25rem;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .content-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-accent);
+        }
+
+        .content-card h3 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            font-size: 0.875rem;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            border-radius: 0.75rem;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+.form-select option {
+    background: #1e293b;
+    color: white; 
+}
+.form-select {
+    color: white !important;
+}
+
+.form-select:focus {
+    color: white !important; 
+}
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid var(--glass-border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        /* Skills */
+        .skills-input {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            min-height: 3rem;
+            padding: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 0.75rem;
+        }
+
+        .skill-tag {
+            display: inline-flex;
+            align-items: center;
+            background: var(--gradient-accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            gap: 0.5rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .skill-tag button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 50%;
+            width: 1.25rem;
+            height: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            transition: all 0.2s ease;
+        }
+
+        .skill-tag button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        /* Checkboxes */
+        input[type="checkbox"] {
+            width: 1.25rem;
+            height: 1.25rem;
+            accent-color: var(--primary);
+        }
+
+        /* Grid Layouts */
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .skill-add-container {
+            display: flex;
+            gap: 1rem;
+            align-items: end;
+        }
+
+        .skill-add-container .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .work-preferences {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .work-preference {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .work-preference:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .work-preference input {
+            margin: 0;
+        }
+
+        .work-preference span {
+            color: #e2e8f0;
+            font-weight: 500;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Toast Messages */
+        .toast-message {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 500;
+            max-width: 400px;
+            animation: slideIn 0.3s ease-out;
+            backdrop-filter: blur(20px);
+        }
+
+        .toast-success {
+            background: rgba(16, 185, 129, 0.9);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: white;
+        }
+
+        .toast-error {
+            background: rgba(239, 68, 68, 0.9);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: white;
+        }
+
+        .toast-info {
+            background: rgba(59, 130, 246, 0.9);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: white;
+        }
+
+        .toast-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            transition: all 0.2s ease;
+        }
+
+        .toast-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+                margin-bottom: 2rem;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+                gap: 1rem;
+                padding-bottom: 1rem;
+            }
+            
+            .sidebar-menu li {
+                margin-bottom: 0;
+                flex-shrink: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .nav-toggle {
+                display: block;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .form-grid-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .skill-add-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .work-preferences {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    JobSmart
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="/" class="nav-link">Accueil</a></li>
+                    <li><a href="/profile" class="nav-link active">Profil</a></li>
+                    <li><a href="/jobs" class="nav-link">Emplois</a></li>
+                    <li><a href="/formations" class="nav-link">Formations</a></li>
+                    <li><a href="/analytics" class="nav-link">Analytics</a></li>
+                </ul>
+                <button class="nav-toggle" id="navToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Section -->
+    <section id="profile" class="dashboard-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Complétez votre profil</h2>
+                <p class="section-subtitle">
+                    Plus votre profil est détaillé, plus nos recommandations seront précises
+                </p>
+            </div>
+            <div class="dashboard-grid">
+                <div class="sidebar">
+                    <ul class="sidebar-menu">
+                        <li><a href="#personal" class="sidebar-link active">
+                            <i class="fas fa-user"></i>
+                            Informations personnelles
+                        </a></li>
+                        <li><a href="#skills" class="sidebar-link">
+                            <i class="fas fa-cog"></i>
+                            Compétences
+                        </a></li>
+                        <li><a href="#experience" class="sidebar-link">
+                            <i class="fas fa-briefcase"></i>
+                            Expérience
+                        </a></li>
+                        <li><a href="#preferences" class="sidebar-link">
+                            <i class="fas fa-heart"></i>
+                            Préférences
+                        </a></li>
+                    </ul>
+                </div>
+                <div class="main-content">
+                    <!-- Personal Info Tab -->
+                    <div class="tab-content active" id="personal">
+                        <div class="content-card">
+                            <h3>
+                                <i class="fas fa-user-edit"></i>
+                                Informations personnelles
+                            </h3>
+                            <form id="personalForm">
+                                <div class="form-grid-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Nom complet</label>
+                                        <input type="text" class="form-input" id="fullName" placeholder="Jean Dupont">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-input" id="email" placeholder="jean.dupont@email.com">
+                                    </div>
+                                </div>
+                                <div class="form-grid-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Téléphone</label>
+                                        <input type="tel" class="form-input" id="phone" placeholder="+33 6 12 34 56 78">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Ville</label>
+                                        <input type="text" class="form-input" id="city" placeholder="Paris, France">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">À propos de vous</label>
+                                    <textarea class="form-textarea" id="about" rows="4" placeholder="Décrivez-vous en quelques lignes..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i>
+                                    Sauvegarder
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Skills Tab -->
+                    <div class="tab-content" id="skills">
+                        <div class="content-card">
+                            <h3>
+                                <i class="fas fa-tools"></i>
+                                Compétences techniques et soft skills
+                            </h3>
+                            <form id="skillsForm">
+                                <div class="form-group">
+                                    <label class="form-label">Ajouter une compétence</label>
+                                    <div class="skill-add-container">
+                                        <div class="form-group">
+                                            <input type="text" class="form-input" id="skillInput" placeholder="Ex: Python, Leadership, Communication...">
+                                        </div>
+                                        <button type="button" class="btn btn-secondary btn-sm" onclick="addSkill()">
+                                            <i class="fas fa-plus"></i>
+                                            Ajouter
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Vos compétences</label>
+                                    <div class="skills-input" id="skillsContainer">
+                                        <!-- Skills will be added here dynamically -->
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Niveau d'expérience global</label>
+                                    <select class="form-select" id="experienceLevel">
+                                        <option value="">Sélectionnez votre niveau</option>
+                                        <option value="junior">Junior (0-2 ans)</option>
+                                        <option value="intermediate">Intermédiaire (2-5 ans)</option>
+                                        <option value="senior">Senior (5-10 ans)</option>
+                                        <option value="expert">Expert (10+ ans)</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i>
+                                    Sauvegarder
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Experience Tab -->
+                    <div class="tab-content" id="experience">
+                        <div class="content-card">
+                            <h3>
+                                <i class="fas fa-briefcase"></i>
+                                Formation et expérience professionnelle
+                            </h3>
+                            <form id="experienceForm">
+                                <div class="form-group">
+                                    <label class="form-label">Dernier diplôme obtenu</label>
+                                    <input type="text" class="form-input" id="education" placeholder="Master en Informatique, Licence en Marketing...">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Établissement</label>
+                                    <input type="text" class="form-input" id="institution" placeholder="Université Paris-Saclay, École Supérieure...">
+                                </div>
+                                <div class="form-grid-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Année d'obtention</label>
+                                        <input type="number" class="form-input" id="graduationYear" placeholder="2023" min="1990" max="2025">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Secteur d'activité souhaité</label>
+                                        <select class="form-select" id="sector">
+                                            <option value="">Choisir un secteur</option>
+                                            <option value="tech">Technologie</option>
+                                            <option value="finance">Finance</option>
+                                            <option value="healthcare">Santé</option>
+                                            <option value="education">Éducation</option>
+                                            <option value="marketing">Marketing</option>
+                                            <option value="consulting">Conseil</option>
+                                            <option value="other">Autre</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Objectifs professionnels</label>
+                                    <textarea class="form-textarea" id="goals" rows="4" placeholder="Décrivez vos ambitions et objectifs de carrière..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i>
+                                    Sauvegarder
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Preferences Tab -->
+                    <div class="tab-content" id="preferences">
+                        <div class="content-card">
+                            <h3>
+                                <i class="fas fa-sliders-h"></i>
+                                Préférences de recherche
+                            </h3>
+                            <form id="preferencesForm">
+                                <div class="form-grid-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Salaire minimum souhaité (€)</label>
+                                        <input type="number" class="form-input" id="minSalary" placeholder="35000" min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Type de contrat</label>
+                                        <select class="form-select" id="contractType">
+                                            <option value="">Tous les contrats</option>
+                                            <option value="cdi">CDI</option>
+                                            <option value="cdd">CDD</option>
+                                            <option value="freelance">Freelance</option>
+                                            <option value="stage">Stage</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Villes préférées (séparées par des virgules)</label>
+                                    <input type="text" class="form-input" id="preferredCities" placeholder="Paris, Lyon, Marseille, Remote">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Taille d'entreprise préférée</label>
+                                    <select class="form-select" id="companySize">
+                                        <option value="">Aucune préférence</option>
+                                        <option value="startup">Startup (1-50 employés)</option>
+                                        <option value="pme">PME (50-250 employés)</option>
+                                        <option value="grande">Grande entreprise (250+ employés)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Modalités de travail</label>
+                                    <div class="work-preferences">
+                                        <label class="work-preference">
+                                            <input type="checkbox" id="remote" value="remote">
+                                            <span>Télétravail</span>
+                                        </label>
+                                        <label class="work-preference">
+                                            <input type="checkbox" id="hybrid" value="hybrid">
+                                            <span>Hybride</span>
+                                        </label>
+                                        <label class="work-preference">
+                                            <input type="checkbox" id="onsite" value="onsite">
+                                            <span>Présentiel</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i>
+                                    Sauvegarder
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Variables globales
+        let userSkills = [];
+
+        // Fonction pour les messages stylés
+        function showStyledMessage(message, type) {
+            // Supprimer les anciens messages
+            document.querySelectorAll('.toast-message').forEach(msg => msg.remove());
+            
+            const toast = document.createElement('div');
+            toast.className = `toast-message toast-${type}`;
+            
+            toast.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+                <span>${message}</span>
+                <button class="toast-close" onclick="this.parentElement.remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Auto-suppression après 4 secondes
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.style.animation = 'slideIn 0.3s ease-out reverse';
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, 4000);
+        }
+
+        // Ajouter une compétence
+        function addSkill() {
+            const skillInput = document.getElementById('skillInput');
+            const skillValue = skillInput.value.trim();
+            
+            if (skillValue && !userSkills.includes(skillValue)) {
+                userSkills.push(skillValue);
+                updateSkillsDisplay();
+                skillInput.value = '';
+                showStyledMessage('Compétence ajoutée!', 'success');
+            } else if (userSkills.includes(skillValue)) {
+                showStyledMessage('Cette compétence existe déjà!', 'error');
+            } else {
+                showStyledMessage('Veuillez saisir une compétence!', 'error');
+            }
+        }
+
+        // Supprimer une compétence
+        function removeSkill(skill) {
+            userSkills = userSkills.filter(s => s !== skill);
+            updateSkillsDisplay();
+            showStyledMessage('Compétence supprimée!', 'success');
+        }
+
+        // Mettre à jour l'affichage des compétences
+        function updateSkillsDisplay() {
+            const container = document.getElementById('skillsContainer');
+    container.innerHTML = '';
+    
+    userSkills.forEach(skill => {
+        const skillTag = document.createElement('div');
+        skillTag.className = 'skill-tag';
+        skillTag.style.cssText = `
+            display: inline-flex;
+            align-items: center;
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 8px 12px;
+            border-radius: 20px;
+            margin: 4px;
+            font-size: 14px;
+            gap: 8px;
+        `;
+        skillTag.innerHTML = `
+            ${skill}
+            <button type="button" onclick="removeSkill('${skill}')" style="
+                background: none;
+                border: none;
+                color: #1976d2;
+                cursor: pointer;
+                font-size: 12px;
+                padding: 0;
+                display: flex;
+                align-items: center;
+            ">
+                <i class="fas fa-times"></i>
+            </button>
+        `;
+        container.appendChild(skillTag);
+    });
+}
+
+// NOUVELLE fonction pour récupérer toutes les données du formulaire
+function getAllProfileData() {
+    return {
+        email: document.getElementById('email').value.trim(),
+        full_name: document.getElementById('fullName').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        city: document.getElementById('city').value.trim(),
+        about: document.getElementById('about').value.trim(),
+        skills: userSkills.join(','),
+        experience_level: document.getElementById('experienceLevel').value,
+        education: document.getElementById('education').value.trim(),
+        institution: document.getElementById('institution').value.trim(),
+        graduation_year: document.getElementById('graduationYear').value || null,
+        sector: document.getElementById('sector').value,
+        goals: document.getElementById('goals').value.trim(),
+        min_salary: document.getElementById('minSalary').value || null,
+        contract_type: document.getElementById('contractType').value,
+        preferred_cities: document.getElementById('preferredCities').value.trim(),
+        company_size: document.getElementById('companySize').value,
+        work_remote: document.getElementById('remote').checked,
+        work_hybrid: document.getElementById('hybrid').checked,
+        work_onsite: document.getElementById('onsite').checked
+    };
+}
+
+// Fonction de sauvegarde corrigée
+async function saveProfile(formId) {
+    try {
+        console.log('=== DÉBUT SAUVEGARDE ===');
+        console.log('FormID:', formId);
+
+        // Validation de base
+        const email = document.getElementById('email').value.trim();
+        if (!email) {
+            showStyledMessage('Email est obligatoire', 'error');
+            return;
+        }
+
+        // Validation email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            showStyledMessage('Format email invalide', 'error');
+            return;
+        }
+
+        // NOUVEAU: Récupérer TOUTES les données du profil
+        const formData = getAllProfileData();
+
+        console.log("Données à envoyer:", formData);
+
+        // Afficher un message de chargement stylé
+        showStyledMessage('💾 Sauvegarde en cours...', 'info');
+
+        const response = await fetch('/api/save_profile', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData)
+        });
+
+        console.log("Statut réponse:", response.status);
+        const result = await response.json();
+        console.log("Réponse du serveur:", result);
+
+        if (!response.ok) {
+            throw new Error(result.message || `Erreur HTTP ${response.status}`);
+        }
+
+        if (result.status === 'success') {
+            showStyledMessage('✅ Profil sauvegardé avec succès!', 'success');
+        } else {
+            showStyledMessage(result.message || 'Erreur inconnue', 'error');
+        }
+        
+    } catch (error) {
+        console.error('Erreur complète:', error);
+        showStyledMessage(`❌ Échec de la sauvegarde: ${error.message}`, 'error');
+    }
+}
+
+// Fonction pour charger un profil existant
+async function loadProfile(email) {
+    try {
+        const response = await fetch(`/api/get_profile/${email}`);
+        const result = await response.json();
+        
+        if (result.status === 'success') {
+            const profile = result.profile;
+            
+            // Remplir les champs du formulaire
+            if (profile.full_name) document.getElementById('fullName').value = profile.full_name;
+            if (profile.email) document.getElementById('email').value = profile.email;
+            if (profile.phone) document.getElementById('phone').value = profile.phone;
+            if (profile.city) document.getElementById('city').value = profile.city;
+            if (profile.about) document.getElementById('about').value = profile.about;
+            
+            // Charger les compétences
+            if (profile.skills) {
+                userSkills = profile.skills.split(',').filter(skill => skill.trim());
+                updateSkillsDisplay();
+            }
+            
+            if (profile.experience_level) document.getElementById('experienceLevel').value = profile.experience_level;
+            if (profile.education) document.getElementById('education').value = profile.education;
+            if (profile.institution) document.getElementById('institution').value = profile.institution;
+            if (profile.graduation_year) document.getElementById('graduationYear').value = profile.graduation_year;
+            if (profile.sector) document.getElementById('sector').value = profile.sector;
+            if (profile.goals) document.getElementById('goals').value = profile.goals;
+            if (profile.min_salary) document.getElementById('minSalary').value = profile.min_salary;
+            if (profile.contract_type) document.getElementById('contractType').value = profile.contract_type;
+            if (profile.preferred_cities) document.getElementById('preferredCities').value = profile.preferred_cities;
+            if (profile.company_size) document.getElementById('companySize').value = profile.company_size;
+            
+            // Checkboxes
+            document.getElementById('remote').checked = profile.work_remote === 1;
+            document.getElementById('hybrid').checked = profile.work_hybrid === 1;
+            document.getElementById('onsite').checked = profile.work_onsite === 1;
+            
+            showStyledMessage('📋 Profil chargé avec succès!', 'success');
+        }
+    } catch (error) {
+        console.error('Erreur lors du chargement:', error);
+        showStyledMessage('❌ Erreur lors du chargement du profil', 'error');
+    }
+}
+
+// Fonction de test de connexion
+async function testConnection() {
+    try {
+        const response = await fetch('/test-db');
+        const result = await response.json();
+        console.log('Test de connexion:', result);
+    } catch (error) {
+        console.error('Erreur de connexion:', error);
+    }
+}
+
+// Initialisation
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM chargé, initialisation...');
+    
+    // Gestion des formulaires
+    document.querySelectorAll('form').forEach(form => {
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            console.log('Formulaire soumis:', this.id);
+            await saveProfile(this.id);
+        });
+    });
+    
+    // Navigation entre onglets
+    document.querySelectorAll('.sidebar-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            
+            // Mettre à jour l'affichage des onglets
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            document.getElementById(targetId).classList.add('active');
+            this.classList.add('active');
+        });
+    });
+    
+    // Gestion de l'ajout de compétences avec la touche Entrée
+    const skillInput = document.getElementById('skillInput');
+    if (skillInput) {
+        skillInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addSkill();
+            }
+        });
+    }
+    
+    // Test de connexion initial
+    testConnection();
+    
+    // Charger le profil si un email est déjà renseigné
+    const emailField = document.getElementById('email');
+    if (emailField && emailField.value.trim()) {
+        loadProfile(emailField.value.trim());
+    }
+});
+</script>
+</body>
+</html>

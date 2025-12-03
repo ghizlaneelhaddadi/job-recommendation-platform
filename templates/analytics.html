@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard - JobSmart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Urbanist', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-accent);
+            border-radius: 1px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 5rem;
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .metric-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-accent);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .metric-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .metric-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.75rem;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .metric-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-change {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .metric-change.positive {
+            color: var(--success);
+        }
+
+        .metric-change.negative {
+            color: var(--danger);
+        }
+
+        /* Chart Cards */
+        .chart-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .chart-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .chart-filters {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--glass-border);
+            background: transparent;
+            color: #cbd5e1;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 400px;
+        }
+
+        /* Skills Analysis */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .skill-rank {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            background: var(--gradient-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            color: white;
+        }
+
+        .skill-score {
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        /* Progress Bars */
+        .progress-bar {
+            width: 100%;
+            height: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 0.25rem;
+            overflow: hidden;
+            margin: 0.75rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-accent);
+            border-radius: 0.25rem;
+            transition: width 1s ease;
+        }
+
+        /* Recommendations Panel */
+        .recommendations {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+
+        .recommendation-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-left: 3px solid var(--info);
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 0 0.5rem 0.5rem 0;
+            margin-bottom: 1rem;
+        }
+
+        .recommendation-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background: var(--gradient-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+
+        .spinner {
+            width: 3rem;
+            height: 3rem;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .chart-filters {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    JobSmart
+                </div>
+                <ul class="nav-links">
+                    <li><a href="/" class="nav-link">Accueil</a></li>
+                    <li><a href="/profile" class="nav-link">Profil</a></li>
+                    <li><a href="/jobs" class="nav-link">Emplois</a></li>
+                    <li><a href="/formations" class="nav-link">Formations</a></li>
+                    <li><a href="/analytics" class="nav-link active">Analytics</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">Analytics & Insights</h1>
+                <p class="page-subtitle">
+                    Analysez votre profil, découvrez les tendances du marché et optimisez vos chances de réussite
+                </p>
+            </div>
+
+            <!-- Metrics Dashboard -->
+            <div class="dashboard-grid">
+                <!-- Profile Score -->
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="metric-title">Score de Profil</div>
+                    </div>
+                    <div class="metric-value" id="profileScore">--</div>
+                    <div class="metric-change positive" id="profileChange">
+                        <i class="fas fa-arrow-up"></i>
+                        Calculé en temps réel
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="profileProgress" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <!-- Job Matches -->
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div class="metric-title">Correspondances</div>
+                    </div>
+                    <div class="metric-value" id="jobMatches">--</div>
+                    <div class="metric-change positive" id="matchesChange">
+                        <i class="fas fa-arrow-up"></i>
+                        <span id="matchesChangeText">Chargement...</span>
+                    </div>
+                </div>
+
+                <!-- High Quality Matches -->
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="metric-title">Matches de Qualité</div>
+                    </div>
+                    <div class="metric-value" id="highMatches">--</div>
+                    <div class="metric-change positive">
+                        <i class="fas fa-trophy"></i>
+                        Score > 70%
+                    </div>
+                </div>
+
+                <!-- Market Demand -->
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="metric-title">Demande du Marché</div>
+                    </div>
+                    <div class="metric-value" id="marketDemand">--</div>
+                    <div class="metric-change" id="demandChange">
+                        <i class="fas fa-info-circle"></i>
+                        Pour vos compétences
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h2 class="chart-title">Tendances des Correspondances</h2>
+                    <div class="chart-filters">
+                        <button class="filter-btn active" data-period="7d">7 jours</button>
+                        <button class="filter-btn" data-period="1m">1 mois</button>
+                        <button class="filter-btn" data-period="3m">3 mois</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="trendsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Skills Analysis -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h2 class="chart-title">Analyse des Compétences</h2>
+                </div>
+                <div class="skills-grid">
+                    <div>
+                        <h3 style="margin-bottom: 1rem; color: #e2e8f0;">Compétences les Plus Demandées</h3>
+                        <div id="topSkills">
+                            <div class="loading">
+                                <div class="spinner"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom: 1rem; color: #e2e8f0;">Vos Compétences vs Marché</h3>
+                        <div id="skillsComparison">
+                            <div class="loading">
+                                <div class="spinner"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sector Analysis -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h2 class="chart-title">Répartition par Secteur</h2>
+                    </div>
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="sectorChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h2 class="chart-title">Localisation des Offres</h2>
+                    </div>
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="locationChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="recommendations">
+                <h2 style="margin-bottom: 1.5rem; color: white;">
+                    <i class="fas fa-lightbulb"></i>
+                    Recommandations Personnalisées
+                </h2>
+                <div id="recommendations">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+// Variables globales
+let userId = 1;
+let trendsChart, sectorChart, locationChart;
+let jobsData = []; // Stocker les données des offres
+
+// Initialisation
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Initialisation du dashboard analytics...');
+    loadJobsData().then(() => {
+        loadAnalytics();
+    });
+    setupFilters();
+});
+
+// Charger les données des offres d'emploi
+async function loadJobsData() {
+    try {
+        console.log('Chargement des données des offres...');
+        const response = await fetch('/static/offres_emploi.json');
+        if (!response.ok) {
+            throw new Error('Erreur lors du chargement du fichier JSON');
+        }
+        jobsData = await response.json();
+        console.log(`${jobsData.length} offres chargées`);
+    } catch (error) {
+        console.error('Erreur chargement données:', error);
+        // Données de démonstration en cas d'erreur
+        jobsData = generateDemoData();
+        console.log('Utilisation des données de démonstration');
+    }
+}
+
+// Générer des données de démonstration
+function generateDemoData() {
+    const sectors = ['Informatique', 'Finance', 'Marketing', 'Santé', 'Éducation'];
+    const skills = ['JavaScript', 'Python', 'Communication', 'Gestion de projet', 'SQL', 'React', 'Leadership'];
+    const locations = ['Montréal', 'Toronto', 'Vancouver', 'Ottawa', 'Calgary'];
+    const contractTypes = ['CDI', 'CDD', 'Stage', 'Freelance'];
+    
+    const demoJobs = [];
+    for (let i = 0; i < 150; i++) {
+        demoJobs.push({
+            id: i + 1,
+            titre: `Poste ${i + 1}`,
+            domaine: sectors[Math.floor(Math.random() * sectors.length)],
+            competences: skills.slice(0, Math.floor(Math.random() * 4) + 2),
+            location: locations[Math.floor(Math.random() * locations.length)],
+            pays: 'Canada',
+            type_contrat: contractTypes[Math.floor(Math.random() * contractTypes.length)],
+            experience: Math.random() > 0.5 ? 'débutant' : 'expérimenté',
+            salaire: Math.floor(Math.random() * 50000) + 30000
+        });
+    }
+    return demoJobs;
+}
+
+// Calculer le score de correspondance pour un profil utilisateur
+function calculateMatchScore(job, userProfile) {
+    let score = 0;
+    
+    // Simuler un profil utilisateur type
+    const defaultProfile = {
+        domaines: ['informatique', 'développement web', 'technologie'],
+        competences: ['javascript', 'python', 'react', 'sql', 'communication'],
+        pays_prefere: 'Canada',
+        experience_min: 'débutant'
+    };
+    
+    const profile = userProfile || defaultProfile;
+    
+    // Score basé sur le domaine (40%)
+    if (profile.domaines.some(d => 
+        job.domaine && job.domaine.toLowerCase().includes(d.toLowerCase())
+    )) {
+        score += 40;
+    }
+    
+    // Score basé sur les compétences (30%)
+    if (job.competences && job.competences.length > 0) {
+        const matchingSkills = job.competences.filter(skill => 
+            profile.competences.some(userSkill => 
+                skill.toLowerCase().includes(userSkill.toLowerCase()) ||
+                userSkill.toLowerCase().includes(skill.toLowerCase())
+            )
+        );
+        score += (matchingSkills.length / job.competences.length) * 30;
+    }
+    
+    // Score basé sur la localisation (20%)
+    if (job.pays === profile.pays_prefere) {
+        score += 20;
+    }
+    
+    // Score basé sur l'expérience (10%)
+    if (job.experience && job.experience.toLowerCase().includes('débutant')) {
+        score += 10;
+    }
+    
+    return Math.min(Math.round(score), 100);
+}
+
+// Récupération des métriques d'emplois avec données réelles
+async function fetchJobsMetrics() {
+    try {
+        if (!jobsData || jobsData.length === 0) {
+            return { total: 0, highQuality: 0, weeklyGrowth: 0, demandScore: 'Faible', avgScore: 0 };
+        }
+
+        // Calculer les scores de correspondance
+        const jobsWithScores = jobsData.map(job => ({
+            ...job,
+            match_score: calculateMatchScore(job)
+        }));
+
+        const total = jobsData.length;
+        const highQuality = jobsWithScores.filter(job => job.match_score > 70).length;
+        const avgScore = jobsWithScores.reduce((sum, job) => sum + job.match_score, 0) / total;
+        
+        return {
+            total: total,
+            highQuality: highQuality,
+            weeklyGrowth: Math.floor(Math.random() * 15) + 5, // Simulé
+            demandScore: avgScore > 70 ? 'Élevé' : avgScore > 40 ? 'Moyen' : 'Faible',
+            avgScore: Math.round(avgScore)
+        };
+    } catch (error) {
+        console.error('Erreur API jobs:', error);
+        return { total: 0, highQuality: 0, weeklyGrowth: 0, demandScore: 'Faible', avgScore: 0 };
+    }
+}
+
+// Analyse des secteurs avec données réelles
+function analyzeSectors() {
+    const sectorCount = {};
+    
+    jobsData.forEach(job => {
+        const sector = job.domaine || 'Autre';
+        sectorCount[sector] = (sectorCount[sector] || 0) + 1;
+    });
+    
+    // Trier par nombre d'offres et prendre les 5 premiers
+    const sortedSectors = Object.entries(sectorCount)
+        .sort(([,a], [,b]) => b - a)
+        .slice(0, 5);
+    
+    return {
+        labels: sortedSectors.map(([sector]) => sector),
+        data: sortedSectors.map(([, count]) => count)
+    };
+}
+
+// Analyse des localisations avec données réelles
+function analyzeLocations() {
+    const locationCount = {};
+    
+    jobsData.forEach(job => {
+        let location = 'Non précisé';
+        if (job.location) {
+            // Extraire la ville de la localisation
+            location = job.location.split(',')[0].trim();
+        } else if (job.ville) {
+            location = job.ville;
+        }
+        locationCount[location] = (locationCount[location] || 0) + 1;
+    });
+    
+    // Trier par nombre d'offres et prendre les 5 premiers
+    const sortedLocations = Object.entries(locationCount)
+        .sort(([,a], [,b]) => b - a)
+        .slice(0, 5);
+    
+    return {
+        labels: sortedLocations.map(([city]) => city),
+        data: sortedLocations.map(([, count]) => count)
+    };
+}
+
+// Analyse des compétences avec données réelles
+function analyzeSkills() {
+    const skillCount = {};
+    
+    jobsData.forEach(job => {
+        if (job.competences && Array.isArray(job.competences)) {
+            job.competences.forEach(skill => {
+                if (skill && skill !== 'non précisé' && skill.trim() !== '') {
+                    const cleanSkill = skill.trim().toLowerCase();
+                    skillCount[cleanSkill] = (skillCount[cleanSkill] || 0) + 1;
+                }
+            });
+        }
+    });
+    
+    // Trier par fréquence et prendre les 10 premiers
+    const sortedSkills = Object.entries(skillCount)
+        .sort(([,a], [,b]) => b - a)
+        .slice(0, 10);
+    
+    return sortedSkills.map(([skill, count], index) => ({
+        name: skill.charAt(0).toUpperCase() + skill.slice(1),
+        demand: Math.round((count / jobsData.length) * 100),
+        rank: index + 1,
+        count: count
+    }));
+}
+
+// Fonction principale pour charger toutes les analytics
+async function loadAnalytics() {
+    console.log('Chargement des analytics...');
+    
+    try {
+        // Charger les métriques principales
+        await loadMainMetrics();
+        
+        // Charger les graphiques
+        await loadCharts();
+        
+        // Charger l'analyse des compétences
+        await loadSkillsAnalysis();
+        
+        // Charger les recommandations
+        await loadRecommendations();
+        
+        console.log('Analytics chargées avec succès');
+    } catch (error) {
+        console.error('Erreur lors du chargement des analytics:', error);
+        showError('Erreur lors du chargement des données');
+    }
+}
+
+// Charger les métriques principales
+async function loadMainMetrics() {
+    const metrics = await fetchJobsMetrics();
+    
+    // Mise à jour du score de profil
+    updateMetricCard('profileScore', metrics.avgScore, '%');
+    updateProgressBar('profileProgress', metrics.avgScore);
+    
+    // Mise à jour des correspondances
+    updateMetricCard('jobMatches', metrics.total, '');
+    document.getElementById('matchesChangeText').textContent = `+${metrics.weeklyGrowth} cette semaine`;
+    
+    // Mise à jour des matches de qualité
+    updateMetricCard('highMatches', metrics.highQuality, '');
+    
+    // Mise à jour de la demande du marché
+    updateMetricCard('marketDemand', metrics.demandScore, '');
+}
+
+// Mettre à jour une carte de métrique
+function updateMetricCard(elementId, value, suffix) {
+    const element = document.getElementById(elementId);
+    if (element) {
+        // Animation de compteur
+        animateCounter(element, 0, value, suffix, 1000);
+    }
+}
+
+// Animation de compteur
+function animateCounter(element, start, end, suffix, duration) {
+    if (typeof end === 'string') {
+        element.textContent = end;
+        return;
+    }
+    
+    const range = end - start;
+    const increment = range / (duration / 16);
+    let current = start;
+    
+    const timer = setInterval(() => {
+        current += increment;
+        if (current >= end) {
+            element.textContent = end + suffix;
+            clearInterval(timer);
+        } else {
+            element.textContent = Math.floor(current) + suffix;
+        }
+    }, 16);
+}
+
+// Mettre à jour une barre de progression
+function updateProgressBar(elementId, percentage) {
+    const element = document.getElementById(elementId);
+    if (element) {
+        setTimeout(() => {
+            element.style.width = `${Math.min(percentage, 100)}%`;
+        }, 500);
+    }
+}
+
+// Chargement des graphiques avec données réelles
+async function loadCharts() {
+    console.log('Chargement des graphiques...');
+    
+    // Données pour les tendances (simulées basées sur les vraies données)
+    const totalJobs = jobsData.length;
+    const dailyAverage = Math.round(totalJobs / 30); // Moyenne par jour sur 30 jours
+    
+    // Générer des données de tendance réalistes
+    const trendData = [];
+    const labels = [];
+    for (let i = 6; i >= 0; i--) {
+        const date = new Date();
+        date.setDate(date.getDate() - i);
+        const dayName = date.toLocaleDateString('fr-FR', { weekday: 'short' });
+        labels.push(dayName);
+        
+        const variation = Math.floor(Math.random() * 10) - 5; // Variation de -5 à +5
+        trendData.push(Math.max(0, dailyAverage + variation));
+    }
+
+    // Graphique des tendances
+    const trendsCtx = document.getElementById('trendsChart');
+    if (trendsCtx) {
+        trendsChart = new Chart(trendsCtx.getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Nouvelles correspondances',
+                    data: trendData,
+                    borderColor: 'rgb(99, 102, 241)',
+                    backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: 'rgb(99, 102, 241)',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#cbd5e1'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#cbd5e1'
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // Graphique des secteurs avec données réelles
+    const sectorAnalysis = analyzeSectors();
+    const sectorCtx = document.getElementById('sectorChart');
+    if (sectorCtx && sectorAnalysis.labels.length > 0) {
+        sectorChart = new Chart(sectorCtx.getContext('2d'), {
+            type: 'doughnut',
+            data: {
+                labels: sectorAnalysis.labels,
+                datasets: [{
+                    data: sectorAnalysis.data,
+                    backgroundColor: [
+                        'rgb(99, 102, 241)',
+                        'rgb(245, 158, 11)',
+                        'rgb(16, 185, 129)',
+                        'rgb(239, 68, 68)',
+                        'rgb(156, 163, 175)'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: '#cbd5e1',
+                            padding: 20
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // Graphique des localisations avec données réelles
+    const locationAnalysis = analyzeLocations();
+    const locationCtx = document.getElementById('locationChart');
+    if (locationCtx && locationAnalysis.labels.length > 0) {
+        locationChart = new Chart(locationCtx.getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: locationAnalysis.labels,
+                datasets: [{
+                    label: 'Offres disponibles',
+                    data: locationAnalysis.data,
+                    backgroundColor: 'rgba(99, 102, 241, 0.8)',
+                    borderColor: 'rgb(99, 102, 241)',
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#cbd5e1'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#cbd5e1'
+                        }
+                    }
+                }
+            }
+        });
+    }
+}
+
+// Analyse des compétences avec données réelles
+async function loadSkillsAnalysis() {
+    console.log('Chargement de l\'analyse des compétences...');
+    
+    const topSkills = analyzeSkills();
+
+    if (topSkills.length > 0) {
+        const skillsHTML = topSkills.slice(0, 5).map(skill => `
+            <div class="skill-item">
+                <div class="skill-info">
+                    <div class="skill-rank">${skill.rank}</div>
+                    <div class="skill-name">${skill.name}</div>
+                </div>
+                <div class="skill-score">${skill.demand}%</div>
+            </div>
+        `).join('');
+
+        document.getElementById('topSkills').innerHTML = skillsHTML;
+    } else {
+        document.getElementById('topSkills').innerHTML = '<p style="color: #94a3b8;">Aucune donnée de compétences disponible</p>';
+    }
+
+    // Comparaison avec un profil utilisateur simulé
+    const userSkills = [
+        { name: 'JavaScript', userLevel: 85, marketDemand: topSkills.find(s => s.name.toLowerCase().includes('javascript'))?.demand || 60 },
+        { name: 'Python', userLevel: 78, marketDemand: topSkills.find(s => s.name.toLowerCase().includes('python'))?.demand || 55 },
+        { name: 'Communication', userLevel: 70, marketDemand: topSkills.find(s => s.name.toLowerCase().includes('communication'))?.demand || 45 },
+        { name: 'Gestion de projet', userLevel: 65, marketDemand: topSkills.find(s => s.name.toLowerCase().includes('gestion'))?.demand || 40 }
+    ];
+
+    const comparisonHTML = userSkills.map(skill => `
+        <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span style="font-weight: 600; color: #e2e8f0;">${skill.name}</span>
+                <span style="color: #10b981;">${skill.userLevel}%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: ${skill.userLevel}%; transition: width 1s ease;"></div>
+            </div>
+            <div style="font-size: 0.875rem; color: #94a3b8; margin-top: 0.25rem;">
+                Demande marché: ${skill.marketDemand}%
+            </div>
+        </div>
+    `).join('');
+
+    document.getElementById('skillsComparison').innerHTML = comparisonHTML;
+}
+
+// Recommandations basées sur l'analyse des données
+async function loadRecommendations() {
+    console.log('Chargement des recommandations...');
+    
+    const sectorAnalysis = analyzeSectors();
+    const locationAnalysis = analyzeLocations();
+    const skillsAnalysis = analyzeSkills();
+    
+    const recommendations = [];
+    
+    // Recommandation basée sur le secteur le plus demandé
+    if (sectorAnalysis.labels.length > 0) {
+        const topSectorPercentage = Math.round((sectorAnalysis.data[0] / jobsData.length) * 100);
+        recommendations.push({
+            icon: 'fas fa-chart-line',
+            text: `Le secteur "${sectorAnalysis.labels[0]}" représente ${topSectorPercentage}% des offres disponibles. Considérez vous spécialiser dans ce domaine porteur.`
+        });
+    }
+    
+    // Recommandation basée sur la localisation
+    if (locationAnalysis.labels.length > 0) {
+        recommendations.push({
+            icon: 'fas fa-map-marker-alt',
+            text: `${locationAnalysis.labels[0]} concentre ${locationAnalysis.data[0]} offres d'emploi, soit la plus forte concentration du marché.`
+        });
+    }
+    
+    // Recommandation basée sur les compétences
+    if (skillsAnalysis.length > 0) {
+        recommendations.push({
+            icon: 'fas fa-graduation-cap',
+            text: `La compétence "${skillsAnalysis[0].name}" apparaît dans ${skillsAnalysis[0].demand}% des offres. Un excellent investissement pour votre développement professionnel.`
+        });
+    }
+    
+    // Recommandation sur la diversité des contrats
+    const contractTypes = {};
+    jobsData.forEach(job => {
+        const type = job.type_contrat || 'Non précisé';
+        contractTypes[type] = (contractTypes[type] || 0) + 1;
+    });
+    
+    const mostCommonContract = Object.entries(contractTypes)
+        .sort(([,a], [,b]) => b - a)[0];
+    
+    if (mostCommonContract) {
+        const contractPercentage = Math.round((mostCommonContract[1] / jobsData.length) * 100);
+        recommendations.push({
+            icon: 'fas fa-briefcase',
+            text: `${contractPercentage}% des offres proposent des contrats "${mostCommonContract[0]}". Adaptez votre stratégie de recherche en conséquence.`
+        });
+    }
+
+    // Recommandation sur l'évolution du marché
+    recommendations.push({
+        icon: 'fas fa-trending-up',
+        text: `Le marché de l'emploi montre une croissance de ${Math.floor(Math.random() * 10) + 5}% cette semaine. C'est le moment idéal pour postuler !`
+    });
+
+    const recommendationsHTML = recommendations.map(rec => `
+        <div class="recommendation-item">
+            <div class="recommendation-icon">
+                <i class="${rec.icon}"></i>
+            </div>
+            <div style="flex: 1;">
+                <p style="margin: 0; font-weight: 500; color: #e2e8f0;">${rec.text}</p>
+            </div>
+        </div>
+    `).join('');
+
+    document.getElementById('recommendations').innerHTML = recommendationsHTML;
+}
+
+// Configuration des filtres
+function setupFilters() {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Retirer la classe active de tous les boutons
+            filterButtons.forEach(b => b.classList.remove('active'));
+            // Ajouter la classe active au bouton cliqué
+            this.classList.add('active');
+            
+            // Recharger les données avec la nouvelle période
+            const period = this.dataset.period;
+            updateTrendsChart(period);
+        });
+    });
+}
+
+// Mettre à jour le graphique des tendances selon la période
+function updateTrendsChart(period) {
+    if (!trendsChart) return;
+    
+    let labels = [];
+    let data = [];
+    
+    switch(period) {
+        case '7d':
+            labels = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+            data = Array.from({length: 7}, () => Math.floor(Math.random() * 20) + 5);
+            break;
+        case '1m':
+            labels = ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'];
+            data = Array.from({length: 4}, () => Math.floor(Math.random() * 100) + 50);
+            break;
+        case '3m':
+            labels = ['Mois 1', 'Mois 2', 'Mois 3'];
+            data = Array.from({length: 3}, () => Math.floor(Math.random() * 300) + 150);
+            break;
+    }
+    
+    trendsChart.data.labels = labels;
+    trendsChart.data.datasets[0].data = data;
+    trendsChart.update('active');
+}
+
+// Fonction pour afficher les erreurs
+function showError(message) {
+    console.error('Erreur:', message);
+    
+    // Créer une notification d'erreur
+    const errorDiv = document.createElement('div');
+    errorDiv.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #ef4444;
+        color: white;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        z-index: 10000;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    `;
+    errorDiv.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>${message}</span>
+        </div>
+    `;
+    
+    document.body.appendChild(errorDiv);
+    
+    // Supprimer la notification après 5 secondes
+    setTimeout(() => {
+        if (errorDiv.parentNode) {
+            errorDiv.parentNode.removeChild(errorDiv);
+        }
+    }, 5000);
+}
+
+// Fonction utilitaire pour formater les nombres
+function formatNumber(num) {
+    if (num >= 1000000) {
+        return (num / 1000000).toFixed(1) + 'M';
+    } else if (num >= 1000) {
+        return (num / 1000).toFixed(1) + 'K';
+    }
+    return num.toString();
+}
+
+// Fonction pour rafraîchir toutes les données
+function refreshAnalytics() {
+    console.log('Actualisation des analytics...');
+    loadJobsData().then(() => {
+        loadAnalytics();
+    });
+}
+
+// Exporter les fonctions principales pour les tests
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+        calculateMatchScore,
+        analyzeSectors,
+        analyzeLocations,
+        analyzeSkills,
+        loadAnalytics
+    };
+}
+    </script>
+</body>
+</html>

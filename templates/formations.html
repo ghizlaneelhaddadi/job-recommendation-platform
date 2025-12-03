@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formations - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Urbanist', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-accent);
+            border-radius: 1px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 5rem;
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Filters */
+        .filters-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .filters-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: #e2e8f0;
+            font-size: 0.875rem;
+        }
+
+        .filter-select, .filter-input {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .filter-select:focus, .filter-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .filter-select option {
+            background: #1e293b;
+            color: white;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        .filter-input {
+            padding-left: 3rem;
+        }
+
+        .clear-filters {
+            background: var(--gradient-secondary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .clear-filters:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(240, 147, 251, 0.4);
+        }
+
+        /* Formation Cards */
+        .formations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+        }
+
+        .formation-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .formation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-accent);
+        }
+
+        .formation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .formation-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .formation-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .formation-provider {
+            color: #4facfe;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .formation-details {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .detail-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .detail-icon {
+            color: #4facfe;
+            font-size: 1.1rem;
+            width: 20px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #cbd5e1;
+            min-width: 80px;
+        }
+
+        .detail-value {
+            color: white;
+            font-weight: 500;
+        }
+
+        .formation-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .formation-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+            flex: 1;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(79, 172, 254, 0.1);
+            color: #4facfe;
+            border: 1px solid rgba(79, 172, 254, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(79, 172, 254, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Loading State */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+            color: white;
+        }
+
+        .loading-spinner {
+            width: 3rem;
+            height: 3rem;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #94a3b8;
+        }
+
+        .no-results-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Notifications */
+        .notifications-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .notification {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-left: 4px solid;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transform: translateX(450px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .notification.hide {
+            transform: translateX(450px);
+            opacity: 0;
+            margin-bottom: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            max-height: 0;
+        }
+
+        .notification.success {
+            border-left-color: var(--success);
+        }
+
+        .notification.error {
+            border-left-color: var(--danger);
+        }
+
+        .notification.warning {
+            border-left-color: var(--warning);
+        }
+
+        .notification.info {
+            border-left-color: var(--info);
+        }
+
+        .notification-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .notification.success .notification-icon {
+            color: var(--success);
+        }
+
+        .notification.error .notification-icon {
+            color: var(--danger);
+        }
+
+        .notification.warning .notification-icon {
+            color: var(--warning);
+        }
+
+        .notification.info .notification-icon {
+            color: var(--info);
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            color: white;
+        }
+
+        .notification-message {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .notification-close {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0.25rem;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .notification-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        /* Saved State */
+        .formation-card.saved::before {
+            background: var(--gradient-accent);
+        }
+
+        .formation-card.saved .btn-secondary {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .formations-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .formation-actions {
+                flex-direction: column;
+            }
+            
+            .notifications-container {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+                max-width: none;
+            }
+            
+            .notification {
+                transform: translateY(-100px);
+            }
+            
+            .notification.show {
+                transform: translateY(0);
+            }
+            
+            .notification.hide {
+                transform: translateY(-100px);
+            }
+        }
+    </style>
+
+    <!-- Navigation -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-content">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                JobSmart
+            </div>
+            <ul class="nav-links">
+                <li><a href="/" class="nav-link">Accueil</a></li>
+                <li><a href="/profile" class="nav-link">Profil</a></li>
+                <li><a href="/jobs" class="nav-link">Emplois</a></li>
+                <li><a href="/formations" class="nav-link active">Formations</a></li>
+                <li><a href="/analytics" class="nav-link">Analytics</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<main class="main-content">
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">Catalogue des Formations</h1>
+            <p class="page-subtitle">Découvrez et explorez notre vaste collection de formations professionnelles adaptées à vos besoins</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-container">
+            <h3 class="filters-title">
+                <i class="fas fa-filter"></i>
+                Filtres de recherche
+            </h3>
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label class="filter-label">Recherche</label>
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="filter-input" id="searchInput" placeholder="Rechercher une formation...">
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Niveau</label>
+                    <select class="filter-select" id="levelFilter">
+                        <option value="">Tous les niveaux</option>
+                        <option value="Débutant">Débutant</option>
+                        <option value="Intermédiaire">Intermédiaire</option>
+                        <option value="Avancé">Avancé</option>
+                        <option value="Tous niveaux">Tous niveaux</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Format</label>
+                    <select class="filter-select" id="formatFilter">
+                        <option value="">Tous formats</option>
+                        <option value="Présentiel">Présentiel</option>
+                        <option value="En ligne">En ligne</option>
+                        <option value="Mixte">Mixte</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Fournisseur</label>
+                    <input type="text" class="filter-input" id="providerFilter" placeholder="Filtrer par fournisseur...">
+                </div>
+                <div class="filter-group">
+                    <button class="clear-filters" onclick="clearAllFilters()">
+                        <i class="fas fa-times"></i>
+                        Effacer les filtres
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formations Grid -->
+        <div id="formationsContainer">
+            <div class="formations-grid" id="formationsGrid">
+                <!-- Les cartes de formation seront générées ici -->
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading" id="loadingState" style="display: none;">
+            <div>
+                <div class="loading-spinner"></div>
+                <p>Chargement des formations...</p>
+            </div>
+        </div>
+
+        <!-- No Results -->
+        <div class="no-results" id="noResults" style="display: none;">
+            <div class="no-results-icon">
+                <i class="fas fa-search"></i>
+            </div>
+            <h3>Aucune formation trouvée</h3>
+            <p>Essayez de modifier vos critères de recherche</p>
+        </div>
+    </div>
+</main>
+
+<!-- Notifications Container -->
+<div class="notifications-container" id="notificationsContainer"></div>
+
+<script>
+    // Sample data from formations.json
+    const formations = [
+        {
+            "id": 1,
+            "title": "Formation Développement Web Full Stack",
+            "provider": "OFPPT",
+            "duration": "",
+            "price": "6 mois",
+            "category": "Débutant",
+            "url": "5000 MAD",
+            "scraped_at": "Présentiel"
+        },
+        {
+            "id": 2,
+            "title": "Certification Digital Marketing",
+            "provider": "EMI",
+            "duration": "",
+            "price": "3 mois",
+            "category": "Intermédiaire",
+            "url": "3500 MAD",
+            "scraped_at": "Mixte"
+        },
+        {
+            "id": 3,
+            "title": "Formation Data Science & IA",
+            "provider": "ENSIAS",
+            "duration": "",
+            "price": "4 mois",
+            "category": "Avancé",
+            "url": "8000 MAD",
+            "scraped_at": "Présentiel"
+        },
+        {
+            "id": 4,
+            "title": "Certification Google Ads",
+            "provider": "Google Partner",
+            "duration": "",
+            "price": "2 semaines",
+            "category": "Tous niveaux",
+            "url": "Gratuit",
+            "scraped_at": "En ligne"
+        },
+        {
+            "id": 5,
+            "title": "Formation Cybersécurité",
+            "provider": "INPT",
+            "duration": "",
+            "price": "5 mois",
+            "category": "Avancé",
+            "url": "12000 MAD",
+            "scraped_at": "Présentiel"
+        },
+        {
+            "id": 6,
+            "title": "Développement Web Full Stack",
+            "provider": "OFPPT",
+            "duration": null,
+            "price": "2 ans",
+            "category": null,
+            "url": "Gratuit",
+            "scraped_at": null
+        },
+        {
+            "id": 7,
+            "title": "Master Data Science",
+            "provider": "Université Mohammed V",
+            "duration": null,
+            "price": "2 ans",
+            "category": null,
+            "url": "3000 MAD/an",
+            "scraped_at": null
+        },
+        {
+            "id": 8,
+            "title": "Formation DevOps",
+            "provider": "SII Maroc",
+            "duration": null,
+            "price": "3 mois",
+            "category": null,
+            "url": "12000 MAD",
+            "scraped_at": null
+        },
+        {
+            "id": 9,
+            "title": "Certification Google Cloud",
+            "provider": "New Horizons",
+            "duration": null,
+            "price": "5 jours",
+            "category": null,
+            "url": "25000 MAD",
+            "scraped_at": null
+        },
+        {
+            "id": 10,
+            "title": "UX/UI Design Workshop",
+            "provider": "EBF Casablanca",
+            "duration": null,
+            "price": "3 jours",
+            "category": null,
+            "url": "2500 MAD",
+            "scraped_at": null
+        },
+        {
+            "id": 11,
+            "title": "CS50 Introduction to Computer Science",
+            "provider": "Harvard (edX)",
+            "duration": null,
+            "price": "12 semaines",
+            "category": null,
+            "url": "Gratuit",
+            "scraped_at": null
+        },
+        {
+            "id": 12,
+            "title": "Machine Learning Course",
+            "provider": "Stanford (Coursera)",
+            "duration": null,
+            "price": "11 semaines",
+            "category": null,
+            "url": "Gratuit",
+            "scraped_at": null
+        },
+        {
+            "id": 13,
+            "title": "Google Digital Marketing",
+            "provider": "Google",
+            "duration": null,
+            "price": "40 heures",
+            "category": null,
+            "url": "Gratuit",
+            "scraped_at": null
+        },
+        {
+            "id": 14,
+            "title": "Python for Everybody",
+            "provider": "University of Michigan",
+            "duration": null,
+            "price": "8 mois",
+            "category": null,
+            "url": "Gratuit",
+            "scraped_at": null
+        },
+        {
+            "id": 15,
+            "title": "Introduction to Cybersecurity",
+            "provider": "Cisco",
+            "duration": null,
+            "price": "15 heures",
+            "category": null,
+            "url": "Gratuit",
+            "scraped_at": null
+        },
+        {
+            "id": 16,
+            "title": "Complete Web Development Bootcamp",
+            "provider": "Udemy",
+            "duration": null,
+            "price": "65 heures",
+            "category": null,
+            "url": "89.99€",
+            "scraped_at": null
+        },
+        {
+            "id": 17,
+            "title": "AWS Certified Solutions Architect",
+            "provider": "A Cloud Guru",
+            "duration": null,
+            "price": "30 heures",
+            "category": null,
+            "url": "35$/mois",
+            "scraped_at": null
+        },
+        {
+            "id": 18,
+            "title": "Data Science Path",
+            "provider": "Codecademy",
+            "duration": null,
+            "price": "6 mois",
+            "category": null,
+            "url": "39.99$/mois",
+            "scraped_at": null
+        },
+        {
+            "id": 19,
+            "title": "Full Stack JavaScript",
+            "provider": "The Odin Project",
+            "duration": null,
+            "price": "9 mois",
+            "category": null,
+            "url": "Gratuit",
+            "scraped_at": null
+        },
+        {
+            "id": 20,
+            "title": "React Developer Path",
+            "provider": "Scrimba",
+            "duration": null,
+            "price": "70 heures",
+            "category": null,
+            "url": "20$/mois",
+            "scraped_at": null
+        },
+        {
+            "id": 21,
+            "title": "PMP Project Management",
+            "provider": "PMI",
+            "duration": null,
+            "price": "6 mois prep",
+            "category": null,
+            "url": "555$",
+            "scraped_at": null
+        },
+        {
+            "id": 22,
+            "title": "CISSP Security Professional",
+            "provider": "ISC2",
+            "duration": null,
+            "price": "6-12 mois",
+            "category": null,
+            "url": "749$",
+            "scraped_at": null
+        },
+        {
+            "id": 23,
+            "title": "Google Data Analytics Certificate",
+            "provider": "Google",
+            "duration": null,
+            "price": "6 mois",
+            "category": null,
+            "url": "39$/mois",
+            "scraped_at": null
+        },
+        {
+            "id": 24,
+            "title": "Microsoft Azure Fundamentals",
+            "provider": "Microsoft",
+            "duration": null,
+            "price": "1-2 mois",
+            "category": null,
+            "url": "99$",
+            "scraped_at": null
+        },
+        {
+            "id": 25,
+            "title": "Full Stack Web Development",
+            "provider": "Le Wagon",
+            "duration": null,
+            "price": "9 semaines",
+            "category": null,
+            "url": "7000€",
+            "scraped_at": null
+        },
+        {
+            "id": 26,
+            "title": "Data Science Immersive",
+            "provider": "General Assembly",
+            "duration": null,
+            "price": "12 semaines",
+            "category": null,
+            "url": "15000$",
+            "scraped_at": null
+        },
+        {
+            "id": 27,
+            "title": "UX/UI Design Bootcamp",
+            "provider": "Ironhack",
+            "duration": null,
+            "price": "9 semaines",
+            "category": null,
+            "url": "6500€",
+            "scraped_at": null
+        }
+    ];
+
+    let filteredFormations = [...formations];
+
+    // DOM Elements
+    const formationsGrid = document.getElementById('formationsGrid');
+    const loadingState = document.getElementById('loadingState');
+    const noResults = document.getElementById('noResults');
+    const searchInput = document.getElementById('searchInput');
+    const levelFilter = document.getElementById('levelFilter');
+    const formatFilter = document.getElementById('formatFilter');
+    const providerFilter = document.getElementById('providerFilter');
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+        renderFormations();
+        setupEventListeners();
+    });
+
+    // Event Listeners
+    function setupEventListeners() {
+        searchInput.addEventListener('input', debounce(filterFormations, 300));
+        levelFilter.addEventListener('change', filterFormations);
+        formatFilter.addEventListener('change', filterFormations);
+        providerFilter.addEventListener('input', debounce(filterFormations, 300));
+    }
+
+    // Debounce utility
+    function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+
+    // Render formations
+    function renderFormations() {
+        if (filteredFormations.length === 0) {
+            formationsGrid.style.display = 'none';
+            noResults.style.display = 'block';
+            return;
+        }
+
+        formationsGrid.style.display = 'grid';
+        noResults.style.display = 'none';
+
+        formationsGrid.innerHTML = filteredFormations.map(formation => `
+            <div class="formation-card" data-id="${formation.id}">
+                <div class="formation-header">
+                    <h3 class="formation-title">${formation.title}</h3>
+                    <div class="formation-provider">
+                        <i class="fas fa-university"></i>
+                        ${formation.provider || 'Non spécifié'}
+                    </div>
+                </div>
+                
+                <div class="formation-details">
+                    <div class="detail-item">
+                        <i class="fas fa-clock detail-icon"></i>
+                        <span class="detail-label">Durée:</span>
+                        <span class="detail-value">${formation.duration || 'Non spécifiée'}</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-signal detail-icon"></i>
+                        <span class="detail-label">Niveau:</span>
+                        <span class="detail-value">${formation.category || 'Non spécifié'}</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-euro-sign detail-icon"></i>
+                        <span class="detail-label">Prix:</span>
+                        <span class="detail-value formation-price">${formation.url || 'Non spécifié'}</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-calendar-alt detail-icon"></i>
+                        <span class="detail-label">Format:</span>
+                        <span class="detail-value">${formation.scraped_at || 'Non spécifié'}</span>
+                    </div>
+                </div>
+                
+                <div class="formation-actions">
+                    <a href="#" class="btn btn-primary" onclick="showFormationDetails(${formation.id})">
+                        <i class="fas fa-info-circle"></i>
+                        <span class="btn-text">Détails</span>
+                    </a>
+                    <a href="#" class="btn btn-secondary" onclick="visitFormationUrl(${formation.id})">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span class="btn-text">Visiter</span>
+                    </a>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Filter formations
+    function filterFormations() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const levelValue = levelFilter.value;
+        const formatValue = formatFilter.value;
+        const providerTerm = providerFilter.value.toLowerCase();
+
+        filteredFormations = formations.filter(formation => {
+            const matchesSearch = formation.title.toLowerCase().includes(searchTerm);
+            const matchesLevel = !levelValue || (formation.category && formation.category.includes(levelValue));
+            const matchesFormat = !formatValue || (formation.scraped_at && formation.scraped_at.includes(formatValue));
+            const matchesProvider = !providerTerm || (formation.provider && formation.provider.toLowerCase().includes(providerTerm));
+
+            return matchesSearch && matchesLevel && matchesFormat && matchesProvider;
+        });
+
+        renderFormations();
+    }
+
+    // Clear all filters
+    function clearAllFilters() {
+        searchInput.value = '';
+        levelFilter.value = '';
+        formatFilter.value = '';
+        providerFilter.value = '';
+        filteredFormations = [...formations];
+        renderFormations();
+        showNotification('Filtres effacés', 'Tous les filtres ont été réinitialisés', 'info');
+    }
+
+    // Show formation details
+    function showFormationDetails(id) {
+        const formation = formations.find(f => f.id === id);
+        const details = `
+            <strong>Titre:</strong> ${formation.title}<br>
+            <strong>Fournisseur:</strong> ${formation.provider || 'Non spécifié'}<br>
+            <strong>Durée:</strong> ${formation.duration || 'Non spécifiée'}<br>
+            <strong>Prix:</strong> ${formation.url || 'Non spécifié'}<br>
+            <strong>Niveau:</strong> ${formation.category || 'Non spécifié'}<br>
+            <strong>Format:</strong> ${formation.scraped_at || 'Non spécifié'}<br>
+            <strong>Description:</strong> ${formation.description || 'Aucune description disponible'}
+        `;
+        
+        showNotification(`Détails: ${formation.title}`, details, 'info');
+    }
+
+    // Visit formation URL
+    function visitFormationUrl(id) {
+        const formation = formations.find(f => f.id === id);
+        showNotification('Redirection', `Vous serez redirigé vers la page de la formation "${formation.title}"`, 'info');
+        
+        // In a real app, you would redirect to formation.url
+        // window.location.href = formation.url;
+    }
+
+    // Notification system
+    function showNotification(title, message, type = 'info') {
+        const notificationsContainer = document.getElementById('notificationsContainer');
+        const notificationId = 'notification-' + Date.now();
+        
+        const notification = document.createElement('div');
+        notification.className = `notification ${type}`;
+        notification.id = notificationId;
+        
+        const icons = {
+            success: 'fas fa-check-circle',
+            error: 'fas fa-exclamation-circle',
+            warning: 'fas fa-exclamation-triangle',
+            info: 'fas fa-info-circle'
+        };
+        
+        notification.innerHTML = `
+            <div class="notification-icon">
+                <i class="${icons[type]}"></i>
+            </div>
+            <div class="notification-content">
+                <div class="notification-title">${title}</div>
+                <div class="notification-message">${message}</div>
+            </div>
+            <button class="notification-close" onclick="hideNotification('${notificationId}')">
+                <i class="fas fa-times"></i>
+            </button>
+        `;
+        
+        notificationsContainer.appendChild(notification);
+        
+        // Show notification with animation
+        setTimeout(() => {
+            notification.classList.add('show');
+        }, 100);
+        
+        // Auto hide after 5 seconds
+        setTimeout(() => {
+            hideNotification(notificationId);
+        }, 5000);
+    }
+
+    function hideNotification(notificationId) {
+        const notification = document.getElementById(notificationId);
+        if (notification) {
+            notification.classList.add('hide');
+            setTimeout(() => {
+                notification.remove();
+            }, 400);
+        }
+    }
+
+    // Loading simulation
+    function showLoading() {
+        formationsGrid.style.display = 'none';
+        noResults.style.display = 'none';
+        loadingState.style.display = 'flex';
+    }
+
+    function hideLoading() {
+        loadingState.style.display = 'none';
+    }
+
+    // Add some interactive features
+    document.addEventListener('keydown', function(e) {
+        // Ctrl + K for quick search focus
+        if (e.ctrlKey && e.key === 'k') {
+            e.preventDefault();
+            searchInput.focus();
+        }
+        
+        // Escape to clear search
+        if (e.key === 'Escape' && document.activeElement === searchInput) {
+            searchInput.value = '';
+            filterFormations();
+        }
+    });
+
+    // Add smooth scroll behavior
+    document.documentElement.style.scrollBehavior = 'smooth';
+
+    // Add intersection observer for animations
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        // Observe formation cards when they're created
+        const observeCards = () => {
+            document.querySelectorAll('.formation-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        };
+
+        // Call after initial render
+        setTimeout(observeCards, 100);
+    }
+</script>
